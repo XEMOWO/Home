@@ -1,332 +1,1444 @@
-<!--
- * @Author: N0ts
- * @Date: 2021-11-16 16:59:53
- * @LastEditTime: 2023-05-19 16:26:39
- * @Description: NutssssIndex2
- * @FilePath: /NutssssIndex2/index.html
- * @Mail：mail@n0ts.top
--->
-
 <!DOCTYPE html>
-<html lang="en">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>标题</title>
-        <meta name="description" content="关键字" />
-        <meta name="keywords" content="关键词" />
-        <link rel="icon" href="./favicon.ico" />
-        <link href="https://cdn.bootcdn.net/ajax/libs/viewerjs/1.10.1/viewer.min.css" rel="stylesheet" />
-        <link href="https://cdn.bootcdn.net/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="./css/N0ts.css" />
-    </head>
+<html lang="zh-CN">
 
-    <body>
-        <div id="app">
-            <div class="load">
-                <p>加载中...</p>
-                <div class="loadLove">
-                    <div class="loadLeft"></div>
-                    <div class="loadRight"></div>
-                </div>
-            </div>
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>恶魔工作室 · 团队主页</title>
 
-            <div class="Box">
-                <!-- ALL -->
-                <div id="Indexbox">
-                    <!-- 遮罩层 -->
-                    <div
-                        :class="{ blackWindow: true, blackWindowShow: tabState || menuTabState || pagesTabState }"
-                        @click="closeBlackWindow"
-                    ></div>
+  <!--
+    - favicon
+  -->
+  <link rel="shortcut icon" href="./assets/images/team-logo.svg" type="image/svg+xml">
 
-                    <!-- 顶部菜单 -->
-                    <div class="menu">
-                        <img src="./favicon.ico" alt="favicon" />
-                        <ul class="menuUL">
-                            <li>
-                                <a href="https://n0ts.top/" target="_blank">首页</a>
-                            </li>
-                            <li>
-                                <a href="https://blog.n0ts.top/me" target="_blank">关于我</a>
-                            </li>
-                            <li>
-                                <a href="https://blog.n0ts.top/category/mywork" target="_blank">我的垃圾项目</a>
-                            </li>
-                            <li>
-                                <a href="https://note.n0ts.top/" target="_blank">笔记</a>
-                            </li>
-                            <li>
-                                <a href="https://blog.n0ts.top/" target="_blank">博客</a>
-                            </li>
-                            <li>
-                                <a href="https://blog.n0ts.top/msg" target="_blank">留言</a>
-                            </li>
-                        </ul>
-                        <!-- 标题 -->
-                        <p>N0ts - 咸鱼一只</p>
-                    </div>
+  <!--
+    - custom css link
+  -->
+  <link rel="stylesheet" href="./assets/css/style.css">
 
-                    <!-- 左侧菜单按钮 -->
-                    <div class="leftBar">
-                        <div class="leftBarButtomMe" @click="changeTab"></div>
-                        <div class="leftBarButtomMenu" @click="changeMenuTab">
-                            <div class="div1"></div>
-                            <div class="div2"></div>
-                            <div class="div3"></div>
-                        </div>
-                        <div class="leftBarButtomPages" @click="changePagesTab"></div>
-                    </div>
+  <!--
+    - wallpaper + google font preconnect
+  -->
+  <link rel="preconnect" href="https://bingw.jasonzeng.dev">
+  <link rel="preconnect" href="https://www.bing.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
 
-                    <!-- 左侧拉出菜单 我 -->
-                    <div :class="{ leftBarMe: true, leftBarMeClick: tabState }">
-                        <div class="leftBarButtomClose" @click="closeBlackWindow">
-                            <div class="div1"></div>
-                            <div class="div2"></div>
-                        </div>
-                        <div class="img">
-                            <img src="https://q1.qlogo.cn/g?b=qq&nk=1656071287&s=640" alt="N0ts" />
-                        </div>
-                        <div class="introduction">
-                            <h1>N0ts</h1>
-                            <p>咸鱼一只，爱好计算机、旅行、篮球。</p>
-                        </div>
-                        <div class="icon">
-                            <ul>
-                                <li>
-                                    <a
-                                        href="https://wpa.qq.com/msgrd?v=3&uin=1656071287&site=qq&menu=yes"
-                                        target="_blank"
-                                        ><i class="fa fa-qq" aria-hidden="true"></i
-                                    ></a>
-                                </li>
-                                <li>
-                                    <a href="https://gitee.com/nutssss" target="_blank"
-                                        ><i class="fa fa-github fa-lg" aria-hidden="true"></i
-                                    ></a>
-                                </li>
-                                <li>
-                                    <a href="https://blog.n0ts.top/" target="_blank"
-                                        ><i class="fa fa-wordpress" aria-hidden="true"></i
-                                    ></a>
-                                </li>
-                            </ul>
-                        </div>
-                        <div class="connect">
-                            <a href="https://blog.n0ts.top/me" target="_blank">关于</a>
-                            <a href="https://blog.n0ts.top/msg" target="_blank">留言</a>
-                        </div>
-                    </div>
+<body>
 
-                    <!-- 左侧拉出菜单 顶部菜单 -->
-                    <div :class="{ leftBarTitleMenu: true, leftBarTitleMenuClick: menuTabState }">
-                        <div class="leftBarButtomClose" @click="closeBlackWindow">
-                            <div class="div1"></div>
-                            <div class="div2"></div>
-                        </div>
-                        <h1>导航</h1>
-                        <ul>
-                            <li>
-                                <a href="https://n0ts.top/" target="_blank" @click="changeMenuTab">首页</a>
-                            </li>
-                            <li>
-                                <a href="https://blog.n0ts.top/me" target="_blank" @click="changeMenuTab">关于我</a>
-                            </li>
-                            <li>
-                                <a href="https://blog.n0ts.top/category/mywork" target="_blank" @click="changeMenuTab"
-                                    >我的垃圾项目</a
-                                >
-                            </li>
-                            <li>
-                                <a href="https://love.n0ts.top/" target="_blank" @click="changeMenuTab">我的爱人</a>
-                            </li>
-                            <li>
-                                <a href="https://note.n0ts.top/" target="_blank" @click="changeMenuTab">笔记</a>
-                            </li>
-                            <li>
-                                <a href="https://blog.n0ts.top/" target="_blank" @click="changeMenuTab">博客</a>
-                            </li>
-                            <li>
-                                <a href="https://blog.n0ts.top/msg" target="_blank" @click="changeMenuTab">留言</a>
-                            </li>
-                        </ul>
-                    </div>
+  <!-- 随机 4K 壁纸背景层（由 script.js 注入） -->
+  <div class="site-bg" data-site-bg aria-hidden="true"></div>
 
-                    <!-- 左侧拉出菜单 页面 -->
-                    <div :class="{ leftBarPages: true, leftBarPagesClick: pagesTabState }">
-                        <div class="leftBarButtomClose" @click="closeBlackWindow">
-                            <div class="div1"></div>
-                            <div class="div2"></div>
-                        </div>
-                        <div class="leftBarPagesBox">
-                            <h1>页面</h1>
-                            <div class="leftBarPagesOptine" @click="changePageIndex(0)">
-                                <img
-                                    src="./images/stuck_out_tongue.png"
-                                    alt="stuck_out_tongue"
-                                />
-                                <p>hello world.md</p>
-                            </div>
-                            <div class="leftBarPagesOptine" @click="changePageIndex(1)">
-                                <img
-                                    src="./images/stuck_out_tongue_closed_eyes.png"
-                                    alt="stuck_out_tongue_closed_eyes"
-                                />
-                                <p>Gitee Project.md</p>
-                            </div>
-                        </div>
-                    </div>
+  <!--
+    - #MAIN
+  -->
 
-                    <!-- 页面版块1 -->
-                    <div class="pages" id="pages">
-                        <!-- 页面选项卡 -->
-                        <div class="pagesTitle">
-                            <div
-                                :class="{ pagesTitleOption: true, pagesTitleOptionClick: pageIndex == 0 }"
-                                id="pagesTitleOption1"
-                                @click="changePageIndex(0)"
-                            >
-                                <img
-                                    src="./images/stuck_out_tongue.png"
-                                    alt="stuck_out_tongue"
-                                />
-                                <p>Hello World.md</p>
-                            </div>
-                            <div
-                                :class="{ pagesTitleOption: true, pagesTitleOptionClick: pageIndex == 1 }"
-                                @click="changePageIndex(1)"
-                            >
-                                <img
-                                    src="./images/stuck_out_tongue_closed_eyes.png"
-                                    alt="stuck_out_tongue_closed_eyes"
-                                />
-                                <p>My Project.md</p>
-                            </div>
-                            <div
-                                :class="{ pagesTitleOption: true, pagesTitleOptionClick: pageIndex == 2 }"
-                                @click="changePageIndex(2)"
-                            >
-                                <img
-                                    src="./images/stuck_out_tongue_winking_eye.png"
-                                    alt="stuck_out_tongue_winking_eye"
-                                />
-                                <p>404.md</p>
-                            </div>
-                            <div
-                                :class="{ pagesTitleOption: true, pagesTitleOptionClick: pageIndex == 3 }"
-                                id="pagesTitle2"
-                                @click="changePageIndex(3)"
-                            >
-                                <p>My Life.md</p>
-                            </div>
-                        </div>
+  <main>
 
-                        <!-- 页面 -->
-                        <div :class="{ pagesText: true, pagesTextShow: pageIndex == 0 }">
-                            <div class="pagesTextBox">
-                                <h1>你好，我是N0ts<br />热爱编程，旅游，运动。</h1>
-                                <p>小时候总是不爱去旅行，但现在却相反；</p>
-                                <p>很喜欢去外面旅行，欣赏风景。</p>
-                                <div class="pagesTextBoxImg">
-                                    <img
-                                        src="./images/me1.jpg"
-                                        alt="me1"
-                                        class="n0tsImg"
-                                    />
-                                    <h6>上海当牛马的我</h6>
-                                </div>
-                                <p>用照片记录下某一瞬间的美景，让开心的时刻得以永久保存。</p>
-                                <p>也算是爱好拍照，想给自己留下一个个美好回忆。</p>
-                                <div class="pagesTextBoxImg">
-                                    <img
-                                        src="./images/fj1.jpg"
-                                        alt="fj1"
-                                        class="n0tsImg"
-                                    />
-                                    <h6>抓拍豆子与花生</h6>
-                                </div>
-                                <p>当然，我也很爱打篮球。</p>
-                                <p>技术不是很好，但是很热爱，</p>
-                                <p>一个篮球，一群朋友。</p>
-                                <div class="pagesTextBoxImg">
-                                    <img
-                                        src="./images/me2.jpg"
-                                        alt="me2"
-                                        class="n0tsImg"
-                                    />
-                                    <h6>起飞！</h6>
-                                </div>
-                                <p>成绩不好的我只能放手一搏</p>
-                                <p>以兴趣作为核心，继续向前奔跑</p>
-                                <p>即使前方的路看似绝境，也要有硬生生给自己开出一条路的勇气</p>
-                                <div class="pagesTextBoxImg">
-                                    <img
-                                        src="./images/index1.png"
-                                        alt="index1"
-                                        class="n0tsImg"
-                                    />
-                                    <h6>这个垃圾主页</h6>
-                                </div>
-                            </div>
-                        </div>
-                        <div :class="{ pagesText: true, pagesTextShow: pageIndex == 1 }">
-                            <div class="pagesTextBox">
-                                <h1>我的开源垃圾</h1>
-                                <ul class="giteeBoxUL" v-if="giteeData">
-                                    <li v-for="(item, index) in giteeData" :key="index">
-                                        <div class="giteeBoxTitle">
-                                            <a target="_blank" :href="item.owner.html_url" style="color: rgb(110, 110, 110)">{{ item.namespace.name }}</a>
-                                            /
-                                            <a target="_blank" :href="'https://gitee.com/' + item.full_name">{{ item.name }}</a>
-                                            <div class="starBox">
-                                                <i class="fa fa-star" aria-hidden="true"></i>
-                                                <span class="star">0</span>
-                                            </div>
-                                        </div>
-                                        <p class="giteeBoxText">{{ item.description }}</p>
-                                        <p class="giteeBoxTime">最后更新：{{ new Date(item.pushed_at).toLocaleDateString() }}</p>
-                                        <a target="_blank" :href="'https://gitee.com/' + item.full_name" class="aClick show">查看</a>
-                                    </li>
-                                </ul>
-                            </div>
-                        </div>
-                        <div :class="{ pagesText: true, pagesTextShow: pageIndex == 2 }">
-                            <div class="pagesTextBox">
-                                <h1>暂无</h1>
-                                <p>没想好放点什么</p>
-                            </div>
-                        </div>
-                    </div>
+    <!--
+      - #SIDEBAR
+    -->
 
-                    <!-- 页面版块2 -->
-                    <div class="pages pages2">
-                        <!-- 页面选项卡 -->
-                        <div class="pagesTitle">
-                            <div class="pagesTitleOption pagesTitleOption-click">
-                                <p>My Life.md</p>
-                            </div>
-                        </div>
+    <aside class="sidebar" data-sidebar>
 
-                        <!-- 页面 -->
-                        <div class="pagesText pagesTextShow">
-                            <div class="pagesTextBox pagesTextBox2">
-                                <h1>404 Not Found</h1>
-                            </div>
-                        </div>
-                    </div>
+      <div class="sidebar-info">
 
-                    <!-- 底部版权 -->
-                    <div class="footer">
-                        <p class="left">&copy; 2021 N0ts | THEME MADE BY <a href="https://n0ts.top">N0ts</a></p>
-                        <!-- <p class="right"><a href="http://beian.miit.gov.cn">湘ICP备20005603号-2</a></p> -->
-                    </div>
-                </div>
-            </div>
+        <figure class="avatar-box">
+          <img src="./assets/images/team-logo.svg" alt="恶魔工作室" width="80">
+        </figure>
+
+        <div class="info-content">
+          <h1 class="name" title="恶魔工作室">恶魔工作室</h1>
+
+          <p class="title">嵌入式开发团队</p>
         </div>
 
-        <script src="https://cdn.bootcdn.net/ajax/libs/vue/2.6.9/vue.min.js"></script>
-        <script src="https://cdn.bootcdn.net/ajax/libs/axios/0.21.0/axios.min.js"></script>
-        <script src="https://cdn.bootcdn.net/ajax/libs/viewerjs/1.10.1/viewer.min.js"></script>
-        <script src="./js/N0ts.js" type="module"></script>
-    </body>
+        <button class="info_more-btn" data-sidebar-btn>
+          <span>查看联系方式</span>
+
+          <ion-icon name="chevron-down"></ion-icon>
+        </button>
+
+      </div>
+
+      <div class="sidebar-info_more">
+
+        <div class="separator"></div>
+
+        <ul class="contacts-list">
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="mail-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">邮箱</p>
+
+              <a href="mailto:xemowo@qq.com" class="contact-link">xemowo@qq.com</a>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="phone-portrait-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">电话</p>
+
+              <a href="tel:+8615625388486" class="contact-link">+86 156 2538 8486</a>
+            </div>
+
+          </li>
+
+          <li class="contact-item">
+
+            <div class="icon-box">
+              <ion-icon name="location-outline"></ion-icon>
+            </div>
+
+            <div class="contact-info">
+              <p class="contact-title">所在地</p>
+
+              <address>广东 · 深圳</address>
+            </div>
+
+          </li>
+
+        </ul>
+
+        <div class="separator"></div>
+
+        <ul class="social-list">
+
+          <li class="social-item">
+            <a href="https://github.com/XEMOWO" class="social-link" target="_blank" rel="noopener" aria-label="GitHub">
+              <ion-icon name="logo-github"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="#" class="social-link" aria-label="微信">
+              <ion-icon name="logo-wechat"></ion-icon>
+            </a>
+          </li>
+
+          <li class="social-item">
+            <a href="mailto:xemowo@qq.com" class="social-link" aria-label="邮箱">
+              <ion-icon name="mail-outline"></ion-icon>
+            </a>
+          </li>
+
+        </ul>
+
+      </div>
+
+    </aside>
+
+
+
+
+
+    <!--
+      - #main-content
+    -->
+
+    <div class="main-content">
+
+      <!--
+        - #NAVBAR
+      -->
+
+      <nav class="navbar">
+
+        <ul class="navbar-list">
+
+          <li class="navbar-item">
+            <button class="navbar-link  active" data-nav-link data-nav-target="about">关于我们</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link data-nav-target="members">成员简历</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link data-nav-target="honors">荣誉展示</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link data-nav-target="portfolio">作品集</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link data-nav-target="blog">博客</button>
+          </li>
+
+          <li class="navbar-item">
+            <button class="navbar-link" data-nav-link data-nav-target="contact">联系我们</button>
+          </li>
+
+        </ul>
+
+      </nav>
+
+
+
+
+
+      <!--
+        - #ABOUT
+      -->
+
+      <article class="about  active" data-page="about">
+
+        <header>
+          <h2 class="h2 article-title">关于我们</h2>
+        </header>
+
+        <section class="about-text">
+          <p>
+            恶魔工作室是一支专注于嵌入式系统、物联网与智能硬件的开发团队。我们做从电路设计、驱动开发到云端联动的完整方案，也乐于把踩过的坑写成文档分享出去。
+          </p>
+
+          <p>
+            团队成员覆盖 STM32、ESP32、瑞萨 RA、GD32 等平台，熟悉 FreeRTOS、传感器驱动、PCB 设计与边缘 AI 部署。我们相信好的工程既要能稳定运行，也要能被清楚地讲明白。
+          </p>
+        </section>
+
+
+        <!--
+          - service
+        -->
+
+        <section class="service">
+
+          <h3 class="h3 service-title">我们做什么</h3>
+
+          <ul class="service-list">
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-dev.svg" alt="开发图标" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">嵌入式开发</h4>
+
+                <p class="service-item-text">
+                  基于 STM32 / ESP32 / 瑞萨 RA / GD32 等平台的产品级固件开发。
+                </p>
+                <ul class="brand-list" aria-label="支持的芯片厂商">
+                  <li class="brand-item" title="意法半导体 STMicroelectronics" aria-label="意法半导体">
+                    <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M 23.818 5.61 L 6.402 5.61 C 5.125 5.609 3.968 6.362 3.452 7.529 L 0.014 15.811 C -0.036 15.931 0.052 16.063 0.182 16.061 L 8.046 16.061 C 8.601 16.061 8.848 15.523 8.412 15.093 L 5.524 12.388 C 4.008 10.9 4.658 7.45 7.81 7.45 L 23.206 7.45 C 23.283 7.451 23.352 7.402 23.378 7.329 L 23.987 5.857 C 23.996 5.835 24.001 5.811 24 5.787 C 23.997 5.689 23.917 5.61 23.818 5.61 M 22.082 9.826 L 19.126 9.826 C 18.932 9.825 18.756 9.94 18.681 10.118 L 15.369 18.118 C 15.355 18.144 15.347 18.173 15.347 18.202 C 15.348 18.302 15.429 18.383 15.529 18.381 L 16.632 18.381 C 17.93 18.387 19.105 17.613 19.612 16.418 L 22.244 10.063 C 22.252 10.042 22.257 10.019 22.257 9.996 C 22.253 9.902 22.176 9.828 22.082 9.826 M 16.271 10.005 C 16.271 9.905 16.189 9.825 16.089 9.825 L 7.706 9.825 C 7.251 9.825 6.853 10.38 7.335 10.825 L 10.104 13.404 C 10.104 13.404 11.224 14.437 10.984 15.916 C 10.778 17.219 9.889 18.016 9.241 18.302 C 9.208 18.31 9.196 18.351 9.219 18.376 C 9.23 18.387 9.246 18.392 9.261 18.388 L 12.489 18.388 C 12.683 18.39 12.859 18.275 12.934 18.095 L 16.256 10.068 C 16.266 10.049 16.271 10.027 16.271 10.005"/></svg>
+                  </li>
+                  <li class="brand-item" title="瑞萨电子 Renesas" aria-label="瑞萨电子">
+                    <img class="brand-img" src="./assets/images/brands/renesas-r.png" alt="" aria-hidden="true">
+                  </li>
+                  <li class="brand-item" title="乐鑫科技 Espressif" aria-label="乐鑫科技">
+                    <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12.926 19.324a7.6 7.6 0 00-2.983-6.754 7.44 7.44 0 00-3.828-1.554.697.697 0 01-.606-.731.674.674 0 01.743-.617 8.97 8.97 0 018 9.805 7.828 7.828 0 01-.298 1.542l1.989.56a11.039 11.039 0 001.714-.651 12.159 12.159 0 00.217-2.343A12.57 12.57 0 007.212 6.171a5.53 5.53 0 00-2 0 4.354 4.354 0 00-2.16 1.337 4.274 4.274 0 001.909 6.856 9.896 9.896 0 001.074.195 4.011 4.011 0 013.337 3.954 3.965 3.965 0 01-.64 2.16l1.371.88a10.182 10.182 0 002.057.342 7.52 7.52 0 00.754-2.628m.16 4.73A13.073 13.073 0 01.001 10.983 12.982 12.982 0 013.83 1.737l.743.697a12.067 12.067 0 000 17.141 12.067 12.067 0 0017.141 0l.697.697a12.97 12.97 0 01-9.336 3.726M24 10.993A10.993 10.993 0 0012.949 0c-.389 0-.766 0-1.143.057l-.252.732a18.912 18.912 0 0111.588 11.576l.731-.263c0-.366.069-.732.069-1.143m-1.269 5.165A17.53 17.53 0 007.818 1.27a11.119 11.119 0 00-2.457 1.77v1.635A13.919 13.919 0 0119.268 18.57h1.634a11.713 11.713 0 001.771-2.446M7.92 17.884a1.691 1.691 0 11-1.69-1.691 1.691 1.691 0 011.69 1.691"/></svg>
+                  </li>
+                  <li class="brand-item" title="安信可科技 Ai-Thinker" aria-label="安信可科技">
+                    <img class="brand-img" src="./assets/images/brands/aithinker.png" alt="" aria-hidden="true">
+                  </li>
+                  <li class="brand-item" title="沁恒微电子 WCH CH32" aria-label="沁恒 CH32">
+                    <img class="brand-img" src="./assets/images/brands/wch.png" alt="" aria-hidden="true">
+                  </li>
+                  <li class="brand-item" title="Arduino" aria-label="Arduino">
+                    <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M18.087 6.146c-.3 0-.607.017-.907.069-2.532.367-4.23 2.239-5.18 3.674-.95-1.435-2.648-3.307-5.18-3.674a6.49 6.49 0 0 0-.907-.069C2.648 6.146 0 8.77 0 12s2.656 5.854 5.913 5.854c.3 0 .607-.017.916-.069 2.531-.376 4.23-2.247 5.18-3.683.949 1.436 2.647 3.307 5.18 3.683.299.043.607.069.915.069C21.344 17.854 24 15.23 24 12s-2.656-5.854-5.913-5.854zM6.53 15.734a3.837 3.837 0 0 1-.625.043c-2.148 0-3.889-1.7-3.889-3.777 0-2.085 1.749-3.777 3.898-3.777.208 0 .416.017.624.043 2.39.35 3.847 2.768 4.347 3.734-.508.974-1.974 3.384-4.355 3.734zm11.558.043c-.208 0-.416-.017-.624-.043-2.39-.35-3.856-2.768-4.347-3.734.491-.966 1.957-3.384 4.347-3.734.208-.026.416-.043.624-.043 2.149 0 3.89 1.7 3.89 3.777 0 2.085-1.75 3.777-3.89 3.777zm1.65-4.404v1.134h-1.205v1.182h-1.156v-1.182H16.17v-1.134h1.206V10.19h1.156v1.183h1.206zM4.246 12.498H7.82v-1.125H4.245v1.125z"/></svg>
+                  </li>
+                </ul>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-design.svg" alt="硬件设计图标" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">硬件设计</h4>
+
+                <p class="service-item-text">
+                  2–6 层 PCB 设计、打样、焊接与整机调试。
+                </p>
+
+                <ul class="brand-list" aria-label="硬件设计工具">
+                  <li class="brand-item" title="嘉立创EDA">
+                    <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.754 15.36c.96 0 1.75.788 1.75 1.749 0 .96-.79 1.749-1.75 1.749s-1.75-.79-1.75-1.75.79-1.748 1.75-1.748m12.591-7.34a7.683 7.683 0 0 0-10.018-4.389c-.618.24-1.2.549-1.75.96A6.889 6.889 0 0 0 7 6.17c-.24-.034-.515-.034-.755-.034C2.78 6.1 0 8.912 0 12.342c0 2.675 1.715 5.041 4.151 5.898.48 1.544 1.922 2.675 3.603 2.675a3.762 3.762 0 0 0 3.774-3.772c0-.172 0-.309-.034-.48l5.317-2.675.515-.272-1.03-2.229-.582.272-5.318 2.675a3.708 3.708 0 0 0-2.642-1.098c-1.51 0-2.813.892-3.431 2.195-1.407-.823-2.127-2.503-1.716-4.15a3.718 3.718 0 0 1 4.53-2.674c.377.102.72.24 1.029.445.892-2.743 3.876-4.218 6.587-3.326 1.921.651 3.328 2.366 3.534 4.39h.274a2.913 2.913 0 0 1 2.916 2.915 2.941 2.941 0 0 1-2.676 2.915h-2.127v2.503H19.042c2.984-.24 5.18-2.88 4.94-5.864a4.854 4.854 0 0 0-1.51-3.361C21.89 8.74 21.17 8.26 20.345 8.02Z"/></svg>
+                  </li>
+                  <li class="brand-item" title="Altium Designer">
+                    <img class="brand-img" src="./assets/images/brands/altium.png" alt="" aria-hidden="true">
+                  </li>
+                </ul>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-app.svg" alt="移动应用图标" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">物联网方案</h4>
+
+                <p class="service-item-text">
+                  WiFi / MQTT / 4G / LoRa 接入，传感器采集与云端联动。
+                </p>
+
+                <ul class="brand-list" aria-label="物联网通信技术">
+                  <li class="brand-item" title="WiFi">
+                    <svg class="brand-icon brand-icon--stroke" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                      <path d="M2.5 8.5a14.5 14.5 0 0 1 19 0"/>
+                      <path d="M5.8 12a10 10 0 0 1 12.4 0"/>
+                      <path d="M9.1 15.4a5.6 5.6 0 0 1 5.8 0"/>
+                      <path d="M12 18.7v0.2"/>
+                    </svg>
+                  </li>
+                  <li class="brand-item" title="MQTT">
+                    <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M10.657 23.994h-9.45A1.212 1.212 0 0 1 0 22.788v-9.18h.071c5.784 0 10.504 4.65 10.586 10.386Zm7.606 0h-4.045C14.135 16.246 7.795 9.977 0 9.942V6.038h.071c9.983 0 18.121 8.044 18.192 17.956Zm4.53 0h-.97C21.754 12.071 11.995 2.407 0 2.372v-1.16C0 .55.544.006 1.207.006h7.64C15.733 2.49 21.257 7.789 24 14.508v8.291c0 .663-.544 1.195-1.207 1.195ZM16.713.006h6.092A1.19 1.19 0 0 1 24 1.2v5.914c-.91-1.242-2.046-2.65-3.158-3.762C19.588 2.11 18.122.987 16.714.005Z"/></svg>
+                  </li>
+                  <li class="brand-item" title="4G">
+                    <span class="tech-text">4G</span>
+                  </li>
+                  <li class="brand-item" title="LoRa">
+                    <span class="tech-text tech-text--sm">LoRa</span>
+                  </li>
+                </ul>
+              </div>
+
+            </li>
+
+            <li class="service-item">
+
+              <div class="service-icon-box">
+                <img src="./assets/images/icon-doc.svg" alt="文档图标" width="40">
+              </div>
+
+              <div class="service-content-box">
+                <h4 class="h4 service-item-title">技术教学</h4>
+
+                <p class="service-item-text">
+                  哔哩哔哩：项目开发、焊接教程视频。<br>
+                  知乎/面包板社区：实战经验、开发文章。
+                </p>
+
+                <ul class="brand-list" aria-label="技术内容平台">
+                  <li class="brand-item" title="哔哩哔哩">
+                    <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M17.813 4.653h.854c1.51.054 2.769.578 3.773 1.574 1.004.995 1.524 2.249 1.56 3.76v7.36c-.036 1.51-.556 2.769-1.56 3.773s-2.262 1.524-3.773 1.56H5.333c-1.51-.036-2.769-.556-3.773-1.56S.036 18.858 0 17.347v-7.36c.036-1.511.556-2.765 1.56-3.76 1.004-.996 2.262-1.52 3.773-1.574h.774l-1.174-1.12a1.234 1.234 0 0 1-.373-.906c0-.356.124-.658.373-.907l.027-.027c.267-.249.573-.373.92-.373.347 0 .653.124.92.373L9.653 4.44c.071.071.134.142.187.213h4.267a.836.836 0 0 1 .16-.213l2.853-2.747c.267-.249.573-.373.92-.373.347 0 .662.151.929.4.267.249.391.551.391.907 0 .355-.124.657-.373.906zM5.333 7.24c-.746.018-1.373.276-1.88.773-.506.498-.769 1.13-.786 1.894v7.52c.017.764.28 1.395.786 1.893.507.498 1.134.756 1.88.773h13.334c.746-.017 1.373-.275 1.88-.773.506-.498.769-1.129.786-1.893v-7.52c-.017-.765-.28-1.396-.786-1.894-.507-.497-1.134-.755-1.88-.773zM8 11.107c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c0-.373.129-.689.386-.947.258-.257.574-.386.947-.386zm8 0c.373 0 .684.124.933.373.25.249.383.569.4.96v1.173c-.017.391-.15.711-.4.96-.249.25-.56.374-.933.374s-.684-.125-.933-.374c-.25-.249-.383-.569-.4-.96V12.44c.017-.391.15-.711.4-.96.249-.249.56-.373.933-.373Z"/></svg>
+                  </li>
+                  <li class="brand-item" title="知乎">
+                    <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5.721 0C2.251 0 0 2.25 0 5.719V18.28C0 21.751 2.252 24 5.721 24h12.56C21.751 24 24 21.75 24 18.281V5.72C24 2.249 21.75 0 18.281 0zm1.964 4.078c-.271.73-.5 1.434-.68 2.11h4.587c.545-.006.445 1.168.445 1.171H9.384a58.104 58.104 0 01-.112 3.797h2.712c.388.023.393 1.251.393 1.266H9.183a9.223 9.223 0 01-.408 2.102l.757-.604c.452.456 1.512 1.712 1.906 2.177.473.681.063 2.081.063 2.081l-2.794-3.382c-.653 2.518-1.845 3.607-1.845 3.607-.523.468-1.58.82-2.64.516 2.218-1.73 3.44-3.917 3.667-6.497H4.491c0-.015.197-1.243.806-1.266h2.71c.024-.32.086-3.254.086-3.797H6.598c-.136.406-.158.447-.268.753-.594 1.095-1.603 1.122-1.907 1.155.906-1.821 1.416-3.6 1.591-4.064.425-1.124 1.671-1.125 1.671-1.125zM13.078 6h6.377v11.33h-2.573l-2.184 1.373-.401-1.373h-1.219zm1.313 1.219v8.86h.623l.263.937 1.455-.938h1.456v-8.86z"/></svg>
+                  </li>
+                  <li class="brand-item" title="面包板社区">
+                    <img class="brand-img" src="./assets/images/brands/mbb.png" alt="" aria-hidden="true">
+                  </li>
+                </ul>
+              </div>
+
+            </li>
+
+          </ul>
+
+        </section>
+
+
+        <!--
+          - about me (kept from the previous version)
+        -->
+
+        <section class="about-me">
+
+          <h3 class="h3 service-title">关于我</h3>
+
+          <div class="about-text">
+            <p>
+              我是一名创意总监兼 UI/UX 设计师，长期从事网页设计与印刷媒体工作。我喜欢把复杂的问题，转化为简洁、美观、直观的设计。
+            </p>
+
+            <p>
+              我的工作是把网站做得既实用、易用，又足够吸引人。同时，我会为产品加入个性化的细节，确保它醒目且好用。我希望用最有创意的方式，传达你的信息与品牌个性。曾为多家知名企业设计网页。
+            </p>
+          </div>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #MEMBERS
+      -->
+
+      <article class="members" data-page="members">
+
+        <header>
+          <h2 class="h2 article-title">成员简历</h2>
+        </header>
+
+        <section class="members-section">
+
+          <ul class="members-list">
+
+            <li class="member-item">
+              <button type="button" class="member-card" data-member-card data-member="sunjiajun" data-target="resume-sunjiajun">
+                <figure class="member-photo">
+                  <img src="./assets/images/members/sunjiajun.jpg" alt="孙嘉俊" loading="lazy">
+                </figure>
+
+                <h3 class="member-name">孙嘉俊</h3>
+
+                <p class="member-role">创始人 · 研发工程师</p>
+              </button>
+            </li>
+
+            <li class="member-item">
+              <button type="button" class="member-card" data-member-card data-member="zengjiale" data-target="resume-zengjiale">
+                <figure class="member-photo">
+                  <img src="./assets/images/members/zengjiale.jpg" alt="曾家乐" loading="lazy">
+                </figure>
+
+                <h3 class="member-name">曾家乐</h3>
+
+                <p class="member-role">创始人 · 研发工程师</p>
+              </button>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #RESUME
+      -->
+
+      <article class="resume" data-page="resume-sunjiajun">
+
+        <header class="resume-header">
+
+          <button type="button" class="back-btn" data-back-members>
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            <span>返回成员简历</span>
+          </button>
+
+          <h2 class="h2 article-title">孙嘉俊</h2>
+
+          <p class="resume-role">创始人 · 研发工程师</p>
+
+        </header>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">教育经历</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">东莞城市学院 · 本科</h4>
+
+              <span>2025 — 2027</span>
+
+              <p class="timeline-text">
+                电子信息工程（统招全日制）。班长、电赛团队队长、实验室科研助理，主导多项电赛与科研项目，获全国大学生电子设计竞赛南部赛区一等奖等多项奖项。
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">中山职业技术学院 · 大专</h4>
+
+              <span>2023 — 2025</span>
+
+              <p class="timeline-text">
+                电气自动化（全日制）。班长、创客社社长，专注电子电路与编程基础，为后续嵌入式开发实践打下基础。
+              </p>
+
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="briefcase-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">工作经历</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">深圳市安信可科技有限公司 · 应用开发助理工程师</h4>
+
+              <span>2025.07 — 2026.10</span>
+
+              <p class="timeline-text">
+                负责 AiPi-Clock-Mini 时钟项目并推动量产 200+ 套；开发 AiPi-SCBB 外设组件库十余种传感器驱动；研发公司级钉钉物料与知识库查询机器人；维护公司 docs 文档。
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">AiPi-Clock-Mini 迷你时钟 · 项目负责人</h4>
+
+              <span>2026.08 — 2026.10</span>
+
+              <p class="timeline-text">
+                基于安信可 Ai-WB2-12F 模组与原厂 SDK 开发，已量产 200+；编写配套 docs 教程，GitHub 软件开源、立创硬件开源，软硬件迭代三次；熟悉 SMT 流程与项目进度会议流程。
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">瑞萨 RA6M5 边缘智能环境感知系统 · 队长</h4>
+
+              <span>2026.01 — 2026.04</span>
+
+              <p class="timeline-text">
+                全国大学生电子设计竞赛南部赛区一等奖。基于 RASC + FSP 搭建驱动框架，自研 KNN 边缘学习、随机森林蒸馏决策树与自适应 PWM 调光算法；设计拓展 PCB 并独立完成全部传感器驱动与项目文档。
+              </p>
+
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="folder-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">项目经历</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">多模态姿态感知人员异常活动检测系统 · 硬件开发</h4>
+
+              <span>2025.11 — 2026.04</span>
+
+              <p class="timeline-text">
+                WiFi 前沿科研项目，学生第一作者发明专利（实审）。基于 ESP32 + Intel 5300 实现 WiFi 人体姿态检测（RSSI 数据训练），验证跌倒、呼吸心跳检测可行性；构建人体存在检测算法，实验室场景识别准确率 ≥ 90%。
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">CH32 实时降雨预测算法 · 独立开发</h4>
+
+              <span>2025.09 — 2025.12</span>
+
+              <p class="timeline-text">
+                独立软件著作权，广东省青少年科创大赛一等奖。CH32F103 + RS485 采集工业传感器数据，Python 爬虫构建 2020–2025 中山气象数据集；将随机森林蒸馏为决策树模型部署至单片机，实现本地化实时降雨概率预测。
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">农业智能车 · 独立开发</h4>
+
+              <span>2024.10 — 2025.02</span>
+
+              <p class="timeline-text">
+                ESP32 双主控 4 层 PCB，集成 ESP32-CAM、环境传感器与 MPU6050 姿态矫正；WiFi + MQTT 实现自动驾驶、远程控制与手机 APP 数据交互；获嘉立创开源首页推荐与星火计划入围奖。
+              </p>
+
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="skill">
+
+          <h3 class="h3 skills-title">专业技能</h3>
+
+          <ul class="skills-list content-card">
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">嵌入式开发</h5>
+                <data value="95">95%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 95%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">RTOS 与通信协议</h5>
+                <data value="90">90%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 90%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">硬件设计与调试</h5>
+                <data value="85">85%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 85%;"></div>
+              </div>
+
+            </li>
+
+            <li class="skills-item">
+
+              <div class="title-wrapper">
+                <h5 class="h5">边缘 AI 部署</h5>
+                <data value="80">80%</data>
+              </div>
+
+              <div class="skill-progress-bg">
+                <div class="skill-progress-fill" style="width: 80%;"></div>
+              </div>
+
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+      <!--
+        - #RESUME ZENGJIALE
+      -->
+
+      <article class="resume" data-page="resume-zengjiale">
+
+        <header class="resume-header">
+
+          <button type="button" class="back-btn" data-back-members>
+            <ion-icon name="arrow-back-outline"></ion-icon>
+            <span>返回成员简历</span>
+          </button>
+
+          <h2 class="h2 article-title">曾家乐</h2>
+
+          <p class="resume-role">创始人 · 研发工程师</p>
+
+        </header>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="book-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">教育经历</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">东莞城市学院 · 本科</h4>
+
+              <span>2025 — 2029</span>
+
+              <p class="timeline-text">
+                智能制造工程。
+              </p>
+
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="trophy-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">竞赛与科研</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">全国大学生电子设计竞赛信息科技前沿专题赛</h4>
+
+              <span>南部赛区一等奖</span>
+
+              <p class="timeline-text">
+                参加信息科技前沿专题赛，完成方案设计与系统实现，获南部赛区一等奖。
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">全国大学生嵌入式芯片与系统设计竞赛</h4>
+
+              <span>南部赛区三等奖</span>
+
+              <p class="timeline-text">
+                参加嵌入式芯片与系统设计竞赛，获南部赛区三等奖。
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">东莞城市学院第十五届“挑战杯”大学生创业计划竞赛</h4>
+
+              <span>校级铜奖</span>
+
+              <p class="timeline-text">
+                参加第十五届“挑战杯”大学生创业计划竞赛，获校级铜奖。
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">大学生创新创业训练计划</h4>
+
+              <span>校级立项</span>
+
+              <p class="timeline-text">
+                参与大学生创新创业训练计划项目，获校级立项。
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">PCB Layout 工程师（初级）</h4>
+
+              <span>认证</span>
+
+              <p class="timeline-text">
+                取得 PCB Layout 工程师（初级）认证。
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">华为云人工智能入门级开发者认证</h4>
+
+              <span>认证</span>
+
+              <p class="timeline-text">
+                取得华为云人工智能入门级开发者认证。
+              </p>
+
+            </li>
+
+          </ol>
+
+        </section>
+
+        <section class="timeline">
+
+          <div class="title-wrapper">
+            <div class="icon-box">
+              <ion-icon name="people-outline"></ion-icon>
+            </div>
+
+            <h3 class="h3">产业技术交流</h3>
+          </div>
+
+          <ol class="timeline-list">
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">恩智浦创新技术峰会</h4>
+
+              <span>技术交流</span>
+
+              <p class="timeline-text">
+                参加恩智浦创新技术峰会，完成 FRDM-MCXA156 开发板实操。
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">瑞萨 RA MCU 开发者日及闭门交流会</h4>
+
+              <span>生态推广大使</span>
+
+              <p class="timeline-text">
+                受邀参加瑞萨 RA MCU 开发者日及闭门交流会，获“RA MCU 生态推广大使”称号。
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">嘉立创第四届开源硬件星火会暨全球 AI 硬件创新生态大会</h4>
+
+              <span>技术交流</span>
+
+              <p class="timeline-text">
+                参加大会并走访硬件全链条生态展位。
+              </p>
+
+            </li>
+
+            <li class="timeline-item">
+
+              <h4 class="h4 timeline-item-title">CGC 高校微焊大赛及国际科技与硬件博览会</h4>
+
+              <span>实操历练</span>
+
+              <p class="timeline-text">
+                参与 CGC 高校微焊大赛及国际科技与硬件博览会，打磨精密焊接与硬件检测实操功底。
+              </p>
+
+            </li>
+
+          </ol>
+
+        </section>
+
+      </article>
+
+
+
+      <!--
+        - #HONORS
+      -->
+
+      <article class="honors" data-page="honors">
+
+        <header>
+          <h2 class="h2 article-title">荣誉展示</h2>
+        </header>
+
+        <section class="honors-section">
+
+          <div class="honors-viewport" data-honors-viewport>
+
+            <ul class="honors-track" data-honors-track>
+
+            <li class="honor-card">
+              <figure class="honor-photo">
+                <img src="./assets/images/honors/honor-1.jpg" alt="全国大学生电子设计竞赛 南部赛区一等奖" loading="lazy">
+              </figure>
+
+              <h3 class="honor-name">全国大学生电子设计竞赛 南部赛区一等奖</h3>
+
+              <p class="honor-meta">全国大学生电子设计竞赛组委会</p>
+            </li>
+
+            <li class="honor-card">
+              <figure class="honor-photo">
+                <img src="./assets/images/honors/honor-2.jpg" alt="全国大学生嵌入式芯片与系统设计竞赛 南部赛区三等奖" loading="lazy">
+              </figure>
+
+              <h3 class="honor-name">全国大学生嵌入式芯片与系统设计竞赛 南部赛区三等奖</h3>
+
+              <p class="honor-meta">嵌入式芯片与系统设计竞赛组委会</p>
+            </li>
+
+            <li class="honor-card">
+              <figure class="honor-photo">
+                <img src="./assets/images/honors/honor-3.jpg" alt="第十五届“挑战杯”大学生创业计划竞赛 校级铜奖" loading="lazy">
+              </figure>
+
+              <h3 class="honor-name">第十五届“挑战杯”大学生创业计划竞赛 校级铜奖</h3>
+
+              <p class="honor-meta">东莞城市学院</p>
+            </li>
+
+            <li class="honor-card">
+              <figure class="honor-photo">
+                <img src="./assets/images/honors/honor-4.jpg" alt="嘉立创星火计划 入围奖" loading="lazy">
+              </figure>
+
+              <h3 class="honor-name">嘉立创星火计划 入围奖</h3>
+
+              <p class="honor-meta">嘉立创</p>
+            </li>
+
+            <li class="honor-card">
+              <figure class="honor-photo">
+                <img src="./assets/images/honors/honor-5.jpg" alt="广东省青少年科创大赛 一等奖" loading="lazy">
+              </figure>
+
+              <h3 class="honor-name">广东省青少年科创大赛 一等奖</h3>
+
+              <p class="honor-meta">广东省青少年科技教育协会</p>
+            </li>
+
+            <li class="honor-card">
+              <figure class="honor-photo">
+                <img src="./assets/images/honors/honor-6.jpg" alt="瑞萨 RA MCU 生态推广大使" loading="lazy">
+              </figure>
+
+              <h3 class="honor-name">瑞萨 RA MCU 生态推广大使</h3>
+
+              <p class="honor-meta">瑞萨电子</p>
+            </li>
+
+            </ul>
+
+          </div>
+
+        </section>
+
+      </article>
+
+
+      <!--
+        - #PORTFOLIO
+      -->
+
+      <article class="portfolio" data-page="portfolio">
+
+        <header>
+          <h2 class="h2 article-title">作品集</h2>
+        </header>
+
+        <section class="projects">
+
+          <ul class="filter-list">
+
+            <li class="filter-item">
+              <button class="active" data-filter-btn data-filter-value="all">全部</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn data-filter-value="web design">网页设计</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn data-filter-value="applications">应用程序</button>
+            </li>
+
+            <li class="filter-item">
+              <button data-filter-btn data-filter-value="web development">Web 开发</button>
+            </li>
+
+          </ul>
+
+          <div class="filter-select-box">
+
+            <button class="filter-select" data-select>
+
+              <div class="select-value" data-selecct-value>选择分类</div>
+
+              <div class="select-icon">
+                <ion-icon name="chevron-down"></ion-icon>
+              </div>
+
+            </button>
+
+            <ul class="select-list">
+
+              <li class="select-item">
+                <button data-select-item data-filter-value="all">全部</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item data-filter-value="web design">网页设计</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item data-filter-value="applications">应用程序</button>
+              </li>
+
+              <li class="select-item">
+                <button data-select-item data-filter-value="web development">Web 开发</button>
+              </li>
+
+            </ul>
+
+          </div>
+
+          <ul class="project-list">
+
+            <li class="project-item  active" data-filter-item data-category="web development">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/project-1.jpg" alt="财务系统" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">财务系统</h3>
+
+                <p class="project-category">Web 开发</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="web development">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/project-2.png" alt="orizon" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">Orizon</h3>
+
+                <p class="project-category">Web 开发</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="web design">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/project-3.jpg" alt="fundo" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">Fundo</h3>
+
+                <p class="project-category">网页设计</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="applications">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/project-4.png" alt="brawlhalla" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">Brawlhalla</h3>
+
+                <p class="project-category">应用程序</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="web design">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/project-5.png" alt="dsm." loading="lazy">
+                </figure>
+
+                <h3 class="project-title">DSM.</h3>
+
+                <p class="project-category">网页设计</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="web design">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/project-6.png" alt="metaspark" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">MetaSpark</h3>
+
+                <p class="project-category">网页设计</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="web development">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/project-7.png" alt="摘要工具" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">摘要工具</h3>
+
+                <p class="project-category">Web 开发</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="applications">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/project-8.jpg" alt="任务管理器" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">任务管理器</h3>
+
+                <p class="project-category">应用程序</p>
+
+              </a>
+            </li>
+
+            <li class="project-item  active" data-filter-item data-category="web development">
+              <a href="#">
+
+                <figure class="project-img">
+                  <div class="project-item-icon-box">
+                    <ion-icon name="eye-outline"></ion-icon>
+                  </div>
+
+                  <img src="./assets/images/project-9.png" alt="arrival" loading="lazy">
+                </figure>
+
+                <h3 class="project-title">Arrival</h3>
+
+                <p class="project-category">Web 开发</p>
+
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #BLOG
+      -->
+
+      <article class="blog" data-page="blog">
+
+        <header>
+          <h2 class="h2 article-title">博客</h2>
+        </header>
+
+        <section class="blog-posts">
+
+          <ul class="blog-posts-list">
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-1.jpg" alt="2022 年设计大会" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">设计</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">2022 年 2 月 23 日</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">2022 年设计大会</h3>
+
+                  <p class="blog-text">
+                    回顾今年值得关注的设计大会，以及它们对行业趋势的影响。
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-2.jpg" alt="每位设计师都该收藏的字体" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">设计</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">2022 年 2 月 23 日</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">每位设计师都该收藏的字体</h3>
+
+                  <p class="blog-text">
+                    整理了几款兼顾可读性与美感的字体，适合网页与品牌项目。
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-3.jpg" alt="设计周刊 #80" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">设计</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">2022 年 2 月 23 日</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">设计周刊 #80</h3>
+
+                  <p class="blog-text">
+                    本周设计灵感合集：版式、配色与动效案例精选。
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-4.jpg" alt="本周 UI 交互精选" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">设计</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">2022 年 2 月 23 日</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">本周 UI 交互精选</h3>
+
+                  <p class="blog-text">
+                    几个让界面更有质感的微交互细节，以及实现思路。
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-5.jpg" alt="被遗忘的留白艺术" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">设计</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">2022 年 2 月 23 日</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">被遗忘的留白艺术</h3>
+
+                  <p class="blog-text">
+                    留白不是空白，而是节奏。聊聊间距系统为何重要。
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+            <li class="blog-post-item">
+              <a href="#">
+
+                <figure class="blog-banner-box">
+                  <img src="./assets/images/blog-6.jpg" alt="设计周刊 #79" loading="lazy">
+                </figure>
+
+                <div class="blog-content">
+
+                  <div class="blog-meta">
+                    <p class="blog-category">设计</p>
+
+                    <span class="dot"></span>
+
+                    <time datetime="2022-02-23">2022 年 2 月 23 日</time>
+                  </div>
+
+                  <h3 class="h3 blog-item-title">设计周刊 #79</h3>
+
+                  <p class="blog-text">
+                    本周设计灵感合集：从界面到品牌的最新案例。
+                  </p>
+
+                </div>
+
+              </a>
+            </li>
+
+          </ul>
+
+        </section>
+
+      </article>
+
+
+
+
+
+      <!--
+        - #CONTACT
+      -->
+
+      <article class="contact" data-page="contact">
+
+        <header>
+          <h2 class="h2 article-title">联系我们</h2>
+        </header>
+
+        <section class="mapbox" data-mapbox>
+          <figure>
+            <img src="./assets/images/map-shenzhen.jpg" alt="深圳地图" loading="lazy">
+          </figure>
+        </section>
+
+        <section class="contact-form">
+
+          <h3 class="h3 form-title">合作咨询</h3>
+
+          <form action="#" class="form" data-form>
+
+            <div class="input-wrapper">
+              <input type="text" name="fullname" class="form-input" placeholder="你的姓名" required data-form-input>
+
+              <input type="email" name="email" class="form-input" placeholder="邮箱地址" required data-form-input>
+            </div>
+
+            <textarea name="message" class="form-input" placeholder="留言内容" required data-form-input></textarea>
+
+            <button class="form-btn" type="submit" disabled data-form-btn>
+              <ion-icon name="paper-plane"></ion-icon>
+              <span>发送消息</span>
+            </button>
+
+          </form>
+
+        </section>
+
+      </article>
+
+    </div>
+
+  </main>
+
+
+
+
+
+
+  <!--
+    - custom js link
+  -->
+  <script src="./assets/js/script.js"></script>
+
+  <!--
+    - ionicon link
+  -->
+  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+</body>
+
 </html>

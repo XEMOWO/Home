@@ -2151,6 +2151,47 @@ article {
 
 .honors-viewport:hover .honors-track { animation-play-state: paused; }
 
+/* Hovering pauses the marquee; drag / horizontal wheel browses the cards. */
+.honors-viewport.is-browsing {
+  overflow-x: auto;
+  overflow-y: hidden;
+  cursor: grab;
+  scrollbar-width: thin;
+  overscroll-behavior-x: contain;
+}
+
+.honors-viewport.is-browsing .honors-track {
+  animation: none !important;
+  transform: none !important;
+  will-change: auto;
+}
+
+.honors-viewport.is-browsing .honor-clone {
+  display: none;
+}
+
+.honors-viewport.is-browsing .honor-photo img {
+  -webkit-user-drag: none;
+}
+
+.honors-viewport.is-dragging {
+  cursor: grabbing;
+}
+
+.honors-viewport.is-dragging .honors-track {
+  user-select: none;
+}
+
+.honors-viewport.is-browsing::-webkit-scrollbar {
+  display: block;
+  height: 6px;
+}
+
+.honors-viewport.is-browsing::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--jet);
+}
+
 @keyframes honors-scroll {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }

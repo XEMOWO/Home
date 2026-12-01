@@ -225,6 +225,7 @@ if (honorsTrack && honorsViewport) {
   let dragging = false;
   let dragStartX = 0;
   let dragStartScroll = 0;
+  let lastPointerX = null;
   let suppressClick = false;
 
   const isEditing = function () {
@@ -258,11 +259,13 @@ if (honorsTrack && honorsViewport) {
 
   honorsViewport.addEventListener("pointerenter", function (event) {
     if (event.pointerType === "touch") return;
+    lastPointerX = event.clientX;
     enterBrowsing();
   });
 
   honorsViewport.addEventListener("pointerleave", function () {
     if (dragging) return;
+    lastPointerX = null;
     leaveBrowsing();
   });
 
@@ -273,6 +276,7 @@ if (honorsTrack && honorsViewport) {
     dragging = true;
     dragStartX = event.clientX;
     dragStartScroll = honorsViewport.scrollLeft;
+    lastPointerX = event.clientX;
     suppressClick = false;
     honorsViewport.classList.add("is-dragging");
     honorsViewport.setPointerCapture(event.pointerId);
@@ -280,16 +284,33 @@ if (honorsTrack && honorsViewport) {
   });
 
   honorsViewport.addEventListener("pointermove", function (event) {
-    if (!dragging) return;
-    const dx = event.clientX - dragStartX;
-    if (Math.abs(dx) > 3) suppressClick = true;
-    honorsViewport.scrollLeft = dragStartScroll - dx;
+    if (isEditing() || event.pointerType === "touch") return;
+
+    if (dragging) {
+      const dx = event.clientX - dragStartX;
+      if (Math.abs(dx) > 3) suppressClick = true;
+      lastPointerX = event.clientX;
+      honorsViewport.scrollLeft = dragStartScroll - dx;
+      return;
+    }
+
+    // Hover browse: moving the mouse left/right scrubs the honors row.
+    if (lastPointerX === null) {
+      lastPointerX = event.clientX;
+      return;
+    }
+    const dx = event.clientX - lastPointerX;
+    lastPointerX = event.clientX;
+    if (Math.abs(dx) < 1) return;
+    enterBrowsing();
+    honorsViewport.scrollLeft += dx;
   });
 
   const endDrag = function (event) {
     if (!dragging) return;
     dragging = false;
     honorsViewport.classList.remove("is-dragging");
+    if (event) lastPointerX = event.clientX;
     if (
       event &&
       honorsViewport.hasPointerCapture &&
@@ -297,7 +318,10 @@ if (honorsTrack && honorsViewport) {
     ) {
       honorsViewport.releasePointerCapture(event.pointerId);
     }
-    if (!honorsViewport.matches(":hover")) leaveBrowsing();
+    if (!honorsViewport.matches(":hover")) {
+      lastPointerX = null;
+      leaveBrowsing();
+    }
   };
 
   honorsViewport.addEventListener("pointerup", endDrag);

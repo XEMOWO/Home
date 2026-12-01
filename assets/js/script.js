@@ -252,6 +252,9 @@ if (honorsTrack && honorsViewport) {
   };
 
   const leaveBrowsing = function () {
+    // The editor owns the horizontal scroll in edit mode; never reset it while
+    // the user is dragging the editor's scrollbar.
+    if (isEditing()) return;
     honorsViewport.classList.remove("is-browsing", "is-dragging");
     honorsViewport.scrollLeft = 0;
     dragging = false;
@@ -264,7 +267,7 @@ if (honorsTrack && honorsViewport) {
   });
 
   honorsViewport.addEventListener("pointerleave", function (event) {
-    if (dragging) return;
+    if (isEditing() || dragging) return;
     if (event.pointerType === "touch") return;
     lastPointerX = null;
     leaveBrowsing();

@@ -2136,6 +2136,7 @@ article {
   overflow: hidden;
   padding: 2px 0 4px;
   scrollbar-width: none;
+  touch-action: pan-y;
 }
 
 .honors-viewport::-webkit-scrollbar { display: none; }
@@ -2158,6 +2159,7 @@ article {
   cursor: grab;
   scrollbar-width: thin;
   overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
 }
 
 .honors-viewport.is-browsing .honors-track {

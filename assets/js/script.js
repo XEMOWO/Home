@@ -263,14 +263,15 @@ if (honorsTrack && honorsViewport) {
     enterBrowsing();
   });
 
-  honorsViewport.addEventListener("pointerleave", function () {
+  honorsViewport.addEventListener("pointerleave", function (event) {
     if (dragging) return;
+    if (event.pointerType === "touch") return;
     lastPointerX = null;
     leaveBrowsing();
   });
 
   honorsViewport.addEventListener("pointerdown", function (event) {
-    if (isEditing() || event.button !== 0 || event.pointerType === "touch") return;
+    if (isEditing() || event.button !== 0) return;
 
     enterBrowsing();
     dragging = true;
@@ -279,20 +280,29 @@ if (honorsTrack && honorsViewport) {
     lastPointerX = event.clientX;
     suppressClick = false;
     honorsViewport.classList.add("is-dragging");
-    honorsViewport.setPointerCapture(event.pointerId);
-    event.preventDefault();
+    try {
+      honorsViewport.setPointerCapture(event.pointerId);
+    } catch (error) {
+      /* older mobile browsers may not support pointer capture */
+    }
+    if (event.pointerType !== "touch") event.preventDefault();
   });
 
   honorsViewport.addEventListener("pointermove", function (event) {
-    if (isEditing() || event.pointerType === "touch") return;
+    if (isEditing()) return;
 
     if (dragging) {
       const dx = event.clientX - dragStartX;
       if (Math.abs(dx) > 3) suppressClick = true;
       lastPointerX = event.clientX;
       honorsViewport.scrollLeft = dragStartScroll - dx;
+      if (event.pointerType === "touch" && Math.abs(dx) > 1) {
+        event.preventDefault();
+      }
       return;
     }
+
+    if (event.pointerType === "touch") return;
 
     // Hover browse: moving the mouse left/right scrubs the honors row.
     if (lastPointerX === null) {
@@ -316,8 +326,20 @@ if (honorsTrack && honorsViewport) {
       honorsViewport.hasPointerCapture &&
       honorsViewport.hasPointerCapture(event.pointerId)
     ) {
-      honorsViewport.releasePointerCapture(event.pointerId);
+      try {
+        honorsViewport.releasePointerCapture(event.pointerId);
+      } catch (error) {
+        /* ignore */
+      }
     }
+
+    // Touch has no hover: stay in manual mode after a swipe so the next swipe
+    // still works and the marquee does not pull the card away.
+    if (event && event.pointerType === "touch") {
+      lastPointerX = null;
+      return;
+    }
+
     if (!honorsViewport.matches(":hover")) {
       lastPointerX = null;
       leaveBrowsing();

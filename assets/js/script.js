@@ -209,5 +209,122 @@ for (let i = 0; i < backMembersBtns.length; i++) {
 const honorsTrack = document.querySelector("[data-honors-track]");
 
 if (honorsTrack) {
+  const originals = Array.from(honorsTrack.children);
   honorsTrack.innerHTML += honorsTrack.innerHTML;
+  Array.from(honorsTrack.children)
+    .slice(originals.length)
+    .forEach(function (card) {
+      card.classList.add("honor-clone");
+    });
+}
+
+// honors marquee: hover pauses it, then drag / horizontal wheel browses it
+const honorsViewport = document.querySelector("[data-honors-viewport]");
+
+if (honorsTrack && honorsViewport) {
+  let dragging = false;
+  let dragStartX = 0;
+  let dragStartScroll = 0;
+  let suppressClick = false;
+
+  const isEditing = function () {
+    return document.body.classList.contains("xw-editing");
+  };
+
+  const enterBrowsing = function () {
+    if (isEditing() || honorsViewport.classList.contains("is-browsing")) return;
+
+    // Keep the card under the cursor roughly in place when switching from the
+    // animated transform to a normal scroll container.
+    let offset = 0;
+    const transform = getComputedStyle(honorsTrack).transform;
+    if (transform && transform !== "none" && window.DOMMatrixReadOnly) {
+      try {
+        offset = Math.max(0, -new DOMMatrixReadOnly(transform).m41);
+      } catch (error) {
+        offset = 0;
+      }
+    }
+
+    honorsViewport.classList.add("is-browsing");
+    honorsViewport.scrollLeft = offset;
+  };
+
+  const leaveBrowsing = function () {
+    honorsViewport.classList.remove("is-browsing", "is-dragging");
+    honorsViewport.scrollLeft = 0;
+    dragging = false;
+  };
+
+  honorsViewport.addEventListener("pointerenter", function (event) {
+    if (event.pointerType === "touch") return;
+    enterBrowsing();
+  });
+
+  honorsViewport.addEventListener("pointerleave", function () {
+    if (dragging) return;
+    leaveBrowsing();
+  });
+
+  honorsViewport.addEventListener("pointerdown", function (event) {
+    if (isEditing() || event.button !== 0 || event.pointerType === "touch") return;
+
+    enterBrowsing();
+    dragging = true;
+    dragStartX = event.clientX;
+    dragStartScroll = honorsViewport.scrollLeft;
+    suppressClick = false;
+    honorsViewport.classList.add("is-dragging");
+    honorsViewport.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  });
+
+  honorsViewport.addEventListener("pointermove", function (event) {
+    if (!dragging) return;
+    const dx = event.clientX - dragStartX;
+    if (Math.abs(dx) > 3) suppressClick = true;
+    honorsViewport.scrollLeft = dragStartScroll - dx;
+  });
+
+  const endDrag = function (event) {
+    if (!dragging) return;
+    dragging = false;
+    honorsViewport.classList.remove("is-dragging");
+    if (
+      event &&
+      honorsViewport.hasPointerCapture &&
+      honorsViewport.hasPointerCapture(event.pointerId)
+    ) {
+      honorsViewport.releasePointerCapture(event.pointerId);
+    }
+    if (!honorsViewport.matches(":hover")) leaveBrowsing();
+  };
+
+  honorsViewport.addEventListener("pointerup", endDrag);
+  honorsViewport.addEventListener("pointercancel", endDrag);
+
+  honorsViewport.addEventListener(
+    "wheel",
+    function (event) {
+      if (isEditing()) return;
+      if (!(event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY))) {
+        return;
+      }
+      enterBrowsing();
+      event.preventDefault();
+      honorsViewport.scrollLeft += event.deltaX || event.deltaY;
+    },
+    { passive: false }
+  );
+
+  honorsViewport.addEventListener(
+    "click",
+    function (event) {
+      if (!suppressClick) return;
+      suppressClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+    },
+    true
+  );
 }

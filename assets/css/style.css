@@ -462,17 +462,11 @@ main {
   color: var(--light-gray-70);
   font-size: var(--fs-8);
   line-height: 1.5;
+  white-space: nowrap;
   transition: var(--transition-1);
 }
 
 .filing-link:hover { color: var(--orange-yellow-crayola); }
-
-.filing-icon {
-  width: 13px;
-  height: 13px;
-  flex: 0 0 auto;
-  margin-top: 1px;
-}
 
 
 

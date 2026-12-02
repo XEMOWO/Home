@@ -577,6 +577,35 @@ main {
   line-height: 1.6;
 }
 
+.achievements { margin-bottom: 35px; }
+
+.achievement-icon {
+  font-size: 38px;
+  color: var(--orange-yellow-crayola);
+}
+
+.achievement-number {
+  margin-bottom: 4px;
+  color: var(--orange-yellow-crayola);
+  font-size: 38px;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.achievement-number small {
+  margin-left: 3px;
+  color: var(--light-gray-70);
+  font-size: var(--fs-6);
+  font-weight: 400;
+}
+
+.achievement-item .service-item-title { margin-bottom: 5px; }
+
+.achievement-item .service-item-text b {
+  color: var(--light-gray);
+  font-weight: 600;
+}
+
 
 /**
  * #testimonials 

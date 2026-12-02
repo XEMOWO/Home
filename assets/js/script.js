@@ -377,3 +377,49 @@ if (honorsTrack && honorsViewport) {
     true
   );
 }
+
+
+// recruitment modal
+const recruitModal = document.querySelector("[data-recruit-modal]");
+
+if (recruitModal) {
+  const recruitClose = recruitModal.querySelector("[data-recruit-close]");
+  let recruitOpener = null;
+
+  const setRecruitModal = function (open) {
+    recruitModal.classList.toggle("is-open", open);
+    recruitModal.setAttribute("aria-hidden", open ? "false" : "true");
+    document.body.classList.toggle("recruit-open", open);
+
+    if (open) {
+      if (recruitClose) recruitClose.focus();
+    } else if (recruitOpener && typeof recruitOpener.focus === "function") {
+      recruitOpener.focus();
+    }
+  };
+
+  document.addEventListener("click", function (event) {
+    if (!(event.target instanceof Element)) return;
+
+    const opener = event.target.closest("[data-recruit-open]");
+    if (opener) {
+      event.preventDefault();
+      recruitOpener = opener;
+      setRecruitModal(true);
+      return;
+    }
+
+    if (
+      event.target === recruitModal ||
+      event.target.closest("[data-recruit-close]")
+    ) {
+      setRecruitModal(false);
+    }
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && recruitModal.classList.contains("is-open")) {
+      setRecruitModal(false);
+    }
+  });
+}

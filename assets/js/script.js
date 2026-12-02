@@ -90,64 +90,154 @@ if (overlay) overlay.addEventListener("click", testimonialsModalFunc);
 
 
 
-// custom select variables
-const select = document.querySelector("[data-select]");
-const selectItems = document.querySelectorAll("[data-select-item]");
-const selectValue = document.querySelector("[data-selecct-value]");
-const filterBtn = document.querySelectorAll("[data-filter-btn]");
+// open-source projects, grouped by type
+const projectGroupsEl = document.querySelector("[data-project-groups]");
+const PROJECT_PLATFORMS = {
+  github: { label: "GitHub", icon: "./assets/icons/platform-github.svg" },
+  oshwhub: { label: "立创开源广场", icon: "./assets/icons/platform-oshwhub.ico" },
+  bambu: { label: "拓竹 3D 打印", icon: "./assets/icons/platform-bambu.ico" },
+};
 
-select.addEventListener("click", function () { elementToggleFunc(this); });
+let projectsData = { projects: [] };
+let projectsReadyResolve;
+const projectsReady = new Promise(function (resolve) {
+  projectsReadyResolve = resolve;
+});
 
-// add event in all select items
-for (let i = 0; i < selectItems.length; i++) {
-  selectItems[i].addEventListener("click", function () {
+const safeProjectUrl = function (value) {
+  const raw = String(value || "").trim();
+  if (!raw) return "";
+  try {
+    const url = new URL(raw, window.location.href);
+    return (url.protocol === "http:" || url.protocol === "https:") ? url.href : "";
+  } catch (error) {
+    return "";
+  }
+};
 
-    let selectedValue = this.dataset.filterValue;
-    selectValue.innerText = this.innerText;
-    elementToggleFunc(select);
-    filterFunc(selectedValue);
+const renderProjects = function (data) {
+  const projects = data && Array.isArray(data.projects) ? data.projects : [];
+  projectsData = { projects };
 
-  });
-}
+  if (!projectGroupsEl) return;
+  projectGroupsEl.innerHTML = "";
 
-// filter variables
-const filterItems = document.querySelectorAll("[data-filter-item]");
-
-const filterFunc = function (selectedValue) {
-
-  for (let i = 0; i < filterItems.length; i++) {
-
-    if (selectedValue === "all") {
-      filterItems[i].classList.add("active");
-    } else if (selectedValue === filterItems[i].dataset.category) {
-      filterItems[i].classList.add("active");
-    } else {
-      filterItems[i].classList.remove("active");
-    }
-
+  if (!projects.length) {
+    const empty = document.createElement("p");
+    empty.className = "project-empty";
+    empty.textContent = "暂无开源项目。";
+    projectGroupsEl.appendChild(empty);
+    return;
   }
 
-}
-
-// add event in all filter button items for large screen
-let lastClickedBtn = filterBtn[0];
-
-for (let i = 0; i < filterBtn.length; i++) {
-
-  filterBtn[i].addEventListener("click", function () {
-
-    let selectedValue = this.dataset.filterValue;
-    selectValue.innerText = this.innerText;
-    filterFunc(selectedValue);
-
-    lastClickedBtn.classList.remove("active");
-    this.classList.add("active");
-    lastClickedBtn = this;
-
+  const groups = new Map();
+  projects.forEach(function (project) {
+    const type = String(project.type || "未分类").trim() || "未分类";
+    if (!groups.has(type)) groups.set(type, []);
+    groups.get(type).push(project);
   });
 
-}
+  groups.forEach(function (items, type) {
+    const section = document.createElement("section");
+    section.className = "project-group";
+    section.dataset.projectGroup = "";
+    section.dataset.projectType = type;
 
+    const heading = document.createElement("h3");
+    heading.className = "project-group-title";
+    heading.textContent = type;
+    section.appendChild(heading);
+
+    const list = document.createElement("ul");
+    list.className = "project-list";
+
+    items.forEach(function (project) {
+      const item = document.createElement("li");
+      item.className = "project-item";
+      item.dataset.projectItem = "";
+      item.dataset.projectId = String(project.id || "");
+
+      const figure = document.createElement("figure");
+      figure.className = "project-img";
+      const image = document.createElement("img");
+      image.src = project._previewImage || project.image || "";
+      image.alt = project.title || "";
+      image.loading = "lazy";
+      figure.appendChild(image);
+
+      const body = document.createElement("div");
+      body.className = "project-body";
+
+      const title = document.createElement("h3");
+      title.className = "project-title";
+      title.textContent = project.title || "未命名项目";
+      body.appendChild(title);
+
+      const platforms = project.platforms || {};
+      const links = Object.keys(PROJECT_PLATFORMS)
+        .map(function (key) {
+          const url = safeProjectUrl(platforms[key]);
+          return url ? { key, url, meta: PROJECT_PLATFORMS[key] } : null;
+        })
+        .filter(Boolean);
+
+      if (links.length) {
+        const row = document.createElement("div");
+        row.className = "project-platforms";
+        links.forEach(function (link) {
+          const anchor = document.createElement("a");
+          anchor.className = "project-platform";
+          anchor.href = link.url;
+          anchor.target = "_blank";
+          anchor.rel = "noopener";
+          anchor.dataset.platform = link.key;
+          anchor.title = link.meta.label;
+          anchor.setAttribute("aria-label", link.meta.label);
+          const icon = document.createElement("img");
+          icon.src = link.meta.icon;
+          icon.alt = "";
+          anchor.appendChild(icon);
+          row.appendChild(anchor);
+        });
+        body.appendChild(row);
+      }
+
+      item.appendChild(figure);
+      item.appendChild(body);
+      list.appendChild(item);
+    });
+
+    section.appendChild(list);
+    projectGroupsEl.appendChild(section);
+  });
+};
+
+const loadProjects = function () {
+  fetch("./assets/data/projects.json", { cache: "no-store" })
+    .then(function (response) {
+      if (!response.ok) throw new Error("HTTP " + response.status);
+      return response.json();
+    })
+    .then(function (data) {
+      renderProjects(data);
+    })
+    .catch(function () {
+      renderProjects({ projects: [] });
+    })
+    .finally(function () {
+      projectsReadyResolve();
+    });
+};
+
+window.XW_PROJECTS = {
+  platforms: PROJECT_PLATFORMS,
+  get: function () { return projectsData; },
+  set: function (data) { renderProjects(data); },
+  render: renderProjects,
+  ready: projectsReady,
+};
+
+loadProjects();
 
 
 // contact form variables
@@ -155,20 +245,15 @@ const form = document.querySelector("[data-form]");
 const formInputs = document.querySelectorAll("[data-form-input]");
 const formBtn = document.querySelector("[data-form-btn]");
 
-// add event to all form input field
 for (let i = 0; i < formInputs.length; i++) {
   formInputs[i].addEventListener("input", function () {
-
-    // check form validation
     if (form.checkValidity()) {
       formBtn.removeAttribute("disabled");
     } else {
       formBtn.setAttribute("disabled", "");
     }
-
   });
 }
-
 
 
 // page navigation
@@ -176,12 +261,10 @@ const navigationLinks = document.querySelectorAll("[data-nav-link]");
 const pages = document.querySelectorAll("[data-page]");
 
 const showPage = function (pageName) {
-
   for (let i = 0; i < pages.length; i++) {
     pages[i].classList.toggle("active", pages[i].dataset.page === pageName);
   }
 
-  // 成员详情页属于“成员简历”这一栏
   const navName = pageName.indexOf("resume-") === 0 ? "members" : pageName;
 
   for (let i = 0; i < navigationLinks.length; i++) {
@@ -189,8 +272,7 @@ const showPage = function (pageName) {
   }
 
   window.scrollTo(0, 0);
-
-}
+};
 
 for (let i = 0; i < navigationLinks.length; i++) {
   navigationLinks[i].addEventListener("click", function () {
@@ -469,6 +551,7 @@ if (recruitModal) {
     ? customElements.whenDefined("ion-icon").catch(function () {})
     : Promise.resolve();
 
-  Promise.all([pageLoad, fontsReady, iconsReady]).then(finish).catch(finish);
+  const projectsReady = window.XW_PROJECTS ? window.XW_PROJECTS.ready : Promise.resolve();
+  Promise.all([pageLoad, fontsReady, iconsReady, projectsReady]).then(finish).catch(finish);
   window.setTimeout(hidePageLoader, 6000);
 })();

@@ -1,0 +1,22 @@
+{
+  "projects": [
+    {
+      "id": "mcp-aiot",
+      "title": "MCP_AIoT",
+      "type": "AI 物联网",
+      "image": "./assets/images/project-1.jpg",
+      "platforms": {
+        "github": "https://github.com/XEMOWO/MCP_AIoT"
+      }
+    },
+    {
+      "id": "aipi-clock-mini",
+      "title": "AiPi-Clock-Mini",
+      "type": "嵌入式",
+      "image": "./assets/images/project-3.jpg",
+      "platforms": {
+        "github": "https://github.com/XEMOWO/AiPi-Clock-Mini"
+      }
+    }
+  ]
+}

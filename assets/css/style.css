@@ -1,3 +1,35 @@
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 300;
+  font-display: swap;
+  src: url('../fonts/poppins-latin-300-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/poppins-latin-400-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('../fonts/poppins-latin-500-normal.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'Poppins';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('../fonts/poppins-latin-600-normal.woff2') format('woff2');
+}
+
 /*-----------------------------------*\
   #style.css
 \*-----------------------------------*/
@@ -2978,3 +3010,75 @@ body.recruit-open { overflow: hidden; }
   .recruit-traits li:last-child:nth-child(odd) { grid-column: auto; }
   .recruit-stat { padding: 9px 10px; }
 }
+
+/*-----------------------------------*\
+  #PAGE LOADER
+\*-----------------------------------*/
+
+.page-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483005;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0a0b0e;
+  transition: opacity .45s ease, visibility .45s ease;
+}
+
+.page-loader.is-loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.page-loader-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.page-loader-mark {
+  color: var(--orange-yellow-crayola);
+  font-size: 38px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  line-height: 1;
+  text-indent: .2em;
+}
+
+.page-loader-mark span {
+  display: block;
+  margin-top: 9px;
+  color: var(--light-gray-70);
+  font-size: 8px;
+  letter-spacing: .42em;
+  text-align: center;
+  text-indent: .42em;
+}
+
+.page-loader-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid rgba(255, 219, 112, .16);
+  border-top-color: var(--orange-yellow-crayola);
+  border-radius: 50%;
+  animation: page-loader-spin .8s linear infinite;
+}
+
+.page-loader p {
+  margin: 0;
+  color: var(--light-gray-70);
+  font-size: 11px;
+  letter-spacing: .12em;
+}
+
+@keyframes page-loader-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 580px) {
+  .page-loader-mark { font-size: 32px; }
+}
+

@@ -16,18 +16,24 @@
     - custom css link
   -->
   <link rel="stylesheet" href="./assets/css/style.css">
+  <link rel="preload" href="./assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <!--
     - wallpaper + google font preconnect
   -->
   <link rel="preconnect" href="https://bingw.jasonzeng.dev">
   <link rel="preconnect" href="https://www.bing.com">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
+
+  <div class="page-loader" data-page-loader role="status" aria-live="polite" aria-label="页面加载中">
+    <div class="page-loader-inner">
+      <div class="page-loader-mark">XLJ<span>STUDIO</span></div>
+      <span class="page-loader-spinner" aria-hidden="true"></span>
+      <p>正在加载</p>
+    </div>
+  </div>
 
   <!-- 随机 4K 壁纸背景层（由 script.js 注入） -->
   <div class="site-bg" data-site-bg aria-hidden="true"></div>

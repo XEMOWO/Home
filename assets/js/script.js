@@ -7,21 +7,32 @@
 const siteBg = document.querySelector("[data-site-bg]");
 
 if (siteBg) {
-  const isMobile = window.matchMedia("(max-width: 768px)").matches;
-  const wallpaperUrl = isMobile
-    ? "https://bingw.jasonzeng.dev/?w=1280&h=720&qlt=70&index=random&_=" + Date.now()
-    : "https://bingw.jasonzeng.dev/?w=1920&h=1080&qlt=70&index=random&_=" + Date.now();
+  const loadWallpaper = function () {
+    const isMobile = window.matchMedia("(max-width: 768px)").matches;
+    const wallpaperUrl = isMobile
+      ? "https://bingw.jasonzeng.dev/?w=1280&h=720&qlt=70&index=random&_=" + Date.now()
+      : "https://bingw.jasonzeng.dev/?w=1920&h=1080&qlt=70&index=random&_=" + Date.now();
 
-  // 等图片下载完再淡入，避免先黑一下再突然出现
-  const wallpaperImg = new Image();
-  wallpaperImg.fetchPriority = "high";
+    // The wallpaper is decoration: load it after the page content so it does
+    // not compete with fonts/icons on a slow mobile connection.
+    const wallpaperImg = new Image();
+    wallpaperImg.fetchPriority = "low";
 
-  wallpaperImg.onload = function () {
-    siteBg.style.setProperty("--wallpaper", `url("${wallpaperUrl}")`);
-    siteBg.classList.add("bg-ready");
+    wallpaperImg.onload = function () {
+      siteBg.style.setProperty("--wallpaper", `url("${wallpaperUrl}")`);
+      siteBg.classList.add("bg-ready");
+    };
+
+    wallpaperImg.src = wallpaperUrl;
   };
 
-  wallpaperImg.src = wallpaperUrl;
+  if (document.readyState === "complete") {
+    window.setTimeout(loadWallpaper, 250);
+  } else {
+    window.addEventListener("load", function () {
+      window.setTimeout(loadWallpaper, 250);
+    }, { once: true });
+  }
 }
 
 
@@ -423,3 +434,41 @@ if (recruitModal) {
     }
   });
 }
+
+
+// page loader: wait for the page, local fonts and icon component
+(function () {
+  const pageLoader = document.querySelector("[data-page-loader]");
+  if (!pageLoader) return;
+
+  const startedAt = Date.now();
+  let finished = false;
+
+  const hidePageLoader = function () {
+    if (finished) return;
+    finished = true;
+    pageLoader.classList.add("is-loaded");
+    window.setTimeout(function () { pageLoader.remove(); }, 650);
+  };
+
+  const finish = function () {
+    const wait = Math.max(0, 450 - (Date.now() - startedAt));
+    window.setTimeout(hidePageLoader, wait);
+  };
+
+  const pageLoad = new Promise(function (resolve) {
+    if (document.readyState === "complete") resolve();
+    else window.addEventListener("load", resolve, { once: true });
+  });
+
+  const fontsReady = document.fonts && document.fonts.ready
+    ? document.fonts.ready.catch(function () {})
+    : Promise.resolve();
+
+  const iconsReady = window.customElements && customElements.whenDefined
+    ? customElements.whenDefined("ion-icon").catch(function () {})
+    : Promise.resolve();
+
+  Promise.all([pageLoad, fontsReady, iconsReady]).then(finish).catch(finish);
+  window.setTimeout(hidePageLoader, 6000);
+})();

@@ -548,8 +548,11 @@ main {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  margin-top: 12px;
+  padding-top: 10px;
   padding-left: 7px;
   margin-bottom: 2px;
+  border-top: 1px solid var(--jet);
 }
 
 .filing-link {
@@ -1490,7 +1493,7 @@ textarea.form-input::-webkit-resizer { display: none; }
    */
 
   .sidebar {
-    max-height: 180px;
+    max-height: 360px;
     margin-bottom: 30px;
   }
 
@@ -1991,6 +1994,8 @@ textarea.form-input::-webkit-resizer { display: none; }
     height: 100%;
     margin-bottom: 0;
     padding-top: 60px;
+    overflow-y: auto;
+    scrollbar-width: thin;
     z-index: 1;
   }
 
@@ -2427,7 +2432,8 @@ article {
   .sidebar {
     height: 100%;
     max-height: 100%;
-    overflow: hidden;
+    overflow-y: auto;
+    scrollbar-width: thin;
   }
 
   .main-content {

@@ -2639,6 +2639,8 @@ body.recruit-open { overflow: hidden; }
   line-height: 1.8;
 }
 
+.recruit-lead + .recruit-lead { margin-top: 9px; }
+
 .recruit-tags {
   display: flex;
   flex-wrap: wrap;
@@ -2985,6 +2987,35 @@ body.recruit-open { overflow: hidden; }
 
 .recruit-footnote ion-icon { font-size: 12px; }
 
+.recruit-footer {
+  padding: 26px 44px 32px;
+  border-top: 1px solid var(--jet);
+  background: linear-gradient(180deg, rgba(255, 219, 112, .04), transparent);
+}
+
+.recruit-footer p {
+  max-width: 760px;
+  margin: 0 0 8px;
+  color: var(--light-gray-70);
+  font-size: var(--fs-6);
+  line-height: 1.7;
+}
+
+.recruit-footer-quote {
+  color: var(--white-2) !important;
+  font-weight: 500;
+}
+
+.recruit-footer-mark {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 219, 112, .14);
+  color: var(--orange-yellow-crayola);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .14em;
+}
+
 @media (max-width: 860px) {
   .recruit-modal { padding: 10px; }
   .recruit-dialog { max-height: 92vh; border-radius: 18px; }
@@ -2998,6 +3029,7 @@ body.recruit-open { overflow: hidden; }
   .recruit-stats { grid-template-columns: 1fr 1fr; margin-top: 20px; }
   .recruit-body { grid-template-columns: 1fr; gap: 24px; padding: 24px 22px 28px; }
   .recruit-apply { padding: 16px; }
+  .recruit-footer { padding: 22px 22px 26px; }
   .recruit-close { top: 12px; right: 12px; width: 32px; height: 32px; }
 }
 

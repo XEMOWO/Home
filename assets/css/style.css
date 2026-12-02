@@ -3173,3 +3173,36 @@ body.recruit-open { overflow: hidden; }
     overflow: hidden;
   }
 }
+
+/* hard stop: the left sidebar itself never scrolls */
+.sidebar,
+.sidebar.active {
+  overflow: hidden !important;
+}
+
+/* very short desktop windows: tighten the column so it still fits */
+@media (min-width: 1250px) and (max-height: 800px) {
+  .sidebar { padding-top: 20px; }
+
+  .sidebar .avatar-box img { width: 104px; }
+
+  .sidebar .recruit-box {
+    margin-top: 8px;
+    padding: 8px 12px;
+  }
+
+  .sidebar .recruit-box-copy > span { font-size: 11px; }
+
+  .sidebar-info_more .separator { margin: 8px 0; }
+  .sidebar .contacts-list { gap: 7px; }
+
+  .sidebar .filing-list {
+    margin-top: auto;
+    padding-top: 6px;
+  }
+
+  .sidebar .filing-link {
+    font-size: 10px;
+    line-height: 1.4;
+  }
+}

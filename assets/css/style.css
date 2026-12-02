@@ -3120,3 +3120,56 @@ body.recruit-open { overflow: hidden; }
   .page-loader-mark { font-size: 32px; }
 }
 
+
+
+/* sidebar layout: no internal scrolling, filings pinned to the bottom */
+
+@media (min-width: 1250px) {
+  .sidebar {
+    display: flex;
+    flex-direction: column;
+    padding-top: 30px;
+    overflow: hidden;
+  }
+
+  .sidebar .avatar-box img { width: 120px; }
+
+  .sidebar .recruit-box {
+    margin-top: 12px;
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .sidebar .recruit-box-icon {
+    width: 34px;
+    height: 34px;
+    font-size: 18px;
+  }
+
+  .sidebar .recruit-box-copy strong { font-size: 17px; }
+  .sidebar .recruit-box-copy > span { font-size: 12px; }
+
+  .sidebar-info_more {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .sidebar-info_more .separator { margin: 10px 0; }
+  .sidebar .contacts-list { gap: 10px; }
+  .sidebar .social-list { padding-bottom: 0; }
+
+  .sidebar .filing-list {
+    margin-top: auto;
+    padding-top: 8px;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 1249px) {
+  .sidebar.active {
+    max-height: none;
+    overflow: hidden;
+  }
+}

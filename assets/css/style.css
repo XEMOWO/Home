@@ -322,7 +322,7 @@ main {
   transition: var(--transition-2);
 }
 
-.sidebar.active { max-height: 405px; }
+.sidebar.active { max-height: 430px; overflow-y: auto; }
 
 .sidebar-info {
   position: relative;
@@ -446,6 +446,33 @@ main {
 
 
 .social-item .social-link:hover { color: var(--light-gray); }
+
+.filing-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-left: 7px;
+  margin-bottom: 2px;
+}
+
+.filing-link {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  color: var(--light-gray-70);
+  font-size: var(--fs-8);
+  line-height: 1.5;
+  transition: var(--transition-1);
+}
+
+.filing-link:hover { color: var(--orange-yellow-crayola); }
+
+.filing-icon {
+  width: 13px;
+  height: 13px;
+  flex: 0 0 auto;
+  margin-top: 1px;
+}
 
 
 

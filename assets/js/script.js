@@ -157,12 +157,24 @@ const renderProjects = function (data) {
       item.dataset.projectItem = "";
       item.dataset.projectId = String(project.id || "");
 
+      const imageSrc = project._previewImage || project.image || "";
       const figure = document.createElement("figure");
       figure.className = "project-img";
+
+      // The card keeps the whole crop visible; a blurred copy fills the
+      // letterbox area instead of cropping the image a second time.
+      const backdrop = document.createElement("img");
+      backdrop.className = "project-img-blur";
+      backdrop.src = imageSrc;
+      backdrop.alt = "";
+      backdrop.loading = "lazy";
+      backdrop.setAttribute("aria-hidden", "true");
+
       const image = document.createElement("img");
-      image.src = project._previewImage || project.image || "";
+      image.src = imageSrc;
       image.alt = project.title || "";
       image.loading = "lazy";
+      figure.appendChild(backdrop);
       figure.appendChild(image);
 
       const body = document.createElement("div");

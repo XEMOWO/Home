@@ -3356,3 +3356,51 @@ body.recruit-open { overflow: hidden; }
   background: rgba(255, 219, 112, .08);
   transform: translateY(-1px);
 }
+
+/* ------------------------------------------------------------------ */
+/* Image fidelity: show the whole crop instead of cropping again      */
+/* ------------------------------------------------------------------ */
+
+.blog-banner-box {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  background: #0a192f;
+}
+
+.blog-banner-box img {
+  object-fit: contain;
+}
+
+.blog-post-item > a:hover .blog-banner-box img {
+  transform: none;
+}
+
+.project-img {
+  position: relative;
+  overflow: hidden;
+  background: #0a192f;
+}
+
+.project-img img.project-img-blur {
+  position: absolute;
+  inset: -24px;
+  width: calc(100% + 48px);
+  height: calc(100% + 48px);
+  object-fit: cover;
+  filter: blur(18px) saturate(1.1);
+  opacity: .55;
+  transform: scale(1.04);
+  pointer-events: none;
+}
+
+.project-img > img:not(.project-img-blur) {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.project-item:hover .project-img img:not(.project-img-blur) {
+  transform: none;
+}

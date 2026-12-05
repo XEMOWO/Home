@@ -90,7 +90,7 @@ if (overlay) overlay.addEventListener("click", testimonialsModalFunc);
 
 
 
-// open-source projects, grouped by type
+// open-source projects, one responsive grid
 const projectGroupsEl = document.querySelector("[data-project-groups]");
 const PROJECT_PLATFORMS = {
   github: { label: "GitHub", icon: "./assets/icons/platform-github.svg" },
@@ -130,24 +130,8 @@ const renderProjects = function (data) {
     return;
   }
 
-  const groups = new Map();
-  projects.forEach(function (project) {
-    const type = String(project.type || "未分类").trim() || "未分类";
-    if (!groups.has(type)) groups.set(type, []);
-    groups.get(type).push(project);
-  });
-
-  groups.forEach(function (items, type) {
-    const section = document.createElement("section");
-    section.className = "project-group";
-    section.dataset.projectGroup = "";
-    section.dataset.projectType = type;
-
-    const heading = document.createElement("h3");
-    heading.className = "project-group-title";
-    heading.textContent = type;
-    section.appendChild(heading);
-
+  {
+    const items = projects;
     const list = document.createElement("ul");
     list.className = "project-list";
 
@@ -219,9 +203,8 @@ const renderProjects = function (data) {
       list.appendChild(item);
     });
 
-    section.appendChild(list);
-    projectGroupsEl.appendChild(section);
-  });
+    projectGroupsEl.appendChild(list);
+  }
 };
 
 const loadProjects = function () {
@@ -310,178 +293,131 @@ for (let i = 0; i < backMembersBtns.length; i++) {
   });
 }
 
-// honors marquee: duplicate cards for a seamless loop
-const honorsTrack = document.querySelector("[data-honors-track]");
-
-if (honorsTrack) {
-  const originals = Array.from(honorsTrack.children);
-  honorsTrack.innerHTML += honorsTrack.innerHTML;
-  Array.from(honorsTrack.children)
-    .slice(originals.length)
-    .forEach(function (card) {
-      card.classList.add("honor-clone");
+// Native horizontal galleries: touch stays native; mouse drag is desktop-only.
+(function () {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const button = (label, text) => {
+    const el = document.createElement('button');
+    el.type = 'button'; el.className = 'xlj-gallery-button';
+    el.setAttribute('aria-label', label); el.textContent = text;
+    return el;
+  };
+  function setupGallery(viewport, track, isEvent) {
+    const slides = Array.from(track.children);
+    if (!slides.length) return;
+    viewport.classList.add('xlj-gallery-viewport');
+    viewport.tabIndex = 0;
+    viewport.setAttribute('role', 'region');
+    viewport.setAttribute('aria-label', isEvent ? '活动照片，可左右滑动' : '荣誉证书，可左右滑动');
+    if (isEvent) viewport.classList.add('xlj-event-gallery');
+    const controls = document.createElement('div');
+    controls.className = 'xlj-gallery-controls';
+    const prev = button('上一张', '‹'), next = button('下一张', '›');
+    const status = document.createElement('span');
+    status.className = 'xlj-gallery-count';
+    const dots = document.createElement('div'); dots.className = 'xlj-gallery-dots';
+    const dotButtons = isEvent ? slides.map((_, i) => {
+      const dot = button('第 ' + (i + 1) + ' 张照片', '');
+      dot.className = 'xlj-gallery-dot'; dots.appendChild(dot);
+      dot.addEventListener('click', () => go(i)); return dot;
+    }) : [];
+    controls.append(prev, dots, status, next);
+    viewport.after(controls);
+    let frame = 0, drag = null, suppressClick = false;
+    const maxScroll = () => Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    const offset = (slide) => slide.getBoundingClientRect().left - viewport.getBoundingClientRect().left + viewport.scrollLeft - viewport.clientLeft;
+    const positions = () => slides.map(s => Math.min(maxScroll(), Math.max(0, offset(s))));
+    function current() {
+      const x = Math.max(0, viewport.scrollLeft), points = positions();
+      let best = 0;
+      for (let i = 1; i < points.length; i++) if (Math.abs(points[i] - x) < Math.abs(points[best] - x) - .5) best = i;
+      return best;
+    }
+    function refresh() {
+      frame = 0;
+      if (!viewport.clientWidth) return;
+      const i = current(), max = maxScroll(), x = viewport.scrollLeft;
+      controls.hidden = slides.length < 2 || max < 2;
+      prev.disabled = x <= 2; next.disabled = x >= max - 2;
+      if (isEvent) status.textContent = (i + 1) + ' / ' + slides.length;
+      else {
+        const end = slides.reduce((n, slide, j) => offset(slide) + slide.getBoundingClientRect().width <= x + viewport.clientWidth + 2 ? j + 1 : n, i + 1);
+        status.textContent = (end > i + 1 ? (i + 1) + '–' + end : i + 1) + ' / ' + slides.length;
+      }
+      dotButtons.forEach((dot, j) => { dot.classList.toggle('is-current', j === i); if (j === i) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
+    }
+    function schedule() { if (!frame) frame = requestAnimationFrame(refresh); }
+    function go(i, instant) {
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      viewport.scrollTo({left: positions()[i], behavior: instant || reducedMotion.matches ? 'auto' : 'smooth'});
+      schedule();
+    }
+    prev.addEventListener('click', () => go(current() - 1));
+    next.addEventListener('click', () => go(current() + 1));
+    viewport.addEventListener('scroll', schedule, {passive:true});
+    viewport.addEventListener('keydown', e => {
+      if (e.target !== viewport) return;
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { e.preventDefault(); go(current() + (e.key === 'ArrowRight' ? 1 : -1)); }
     });
-}
-
-// honors marquee: hover pauses it, then drag / horizontal wheel browses it
-const honorsViewport = document.querySelector("[data-honors-viewport]");
-
-if (honorsTrack && honorsViewport) {
-  let dragging = false;
-  let dragStartX = 0;
-  let dragStartScroll = 0;
-  let lastPointerX = null;
-  let suppressClick = false;
-
-  const isEditing = function () {
-    return document.body.classList.contains("xw-editing");
-  };
-
-  const enterBrowsing = function () {
-    if (isEditing() || honorsViewport.classList.contains("is-browsing")) return;
-
-    // Keep the card under the cursor roughly in place when switching from the
-    // animated transform to a normal scroll container.
-    let offset = 0;
-    const transform = getComputedStyle(honorsTrack).transform;
-    if (transform && transform !== "none" && window.DOMMatrixReadOnly) {
-      try {
-        offset = Math.max(0, -new DOMMatrixReadOnly(transform).m41);
-      } catch (error) {
-        offset = 0;
-      }
-    }
-
-    honorsViewport.classList.add("is-browsing");
-    honorsViewport.scrollLeft = offset;
-  };
-
-  const leaveBrowsing = function () {
-    // The editor owns the horizontal scroll in edit mode; never reset it while
-    // the user is dragging the editor's scrollbar.
-    if (isEditing()) return;
-    honorsViewport.classList.remove("is-browsing", "is-dragging");
-    honorsViewport.scrollLeft = 0;
-    dragging = false;
-  };
-
-  honorsViewport.addEventListener("pointerenter", function (event) {
-    if (event.pointerType === "touch") return;
-    lastPointerX = event.clientX;
-    enterBrowsing();
-  });
-
-  honorsViewport.addEventListener("pointerleave", function (event) {
-    if (isEditing() || dragging) return;
-    if (event.pointerType === "touch") return;
-    lastPointerX = null;
-    leaveBrowsing();
-  });
-
-  honorsViewport.addEventListener("pointerdown", function (event) {
-    if (isEditing() || event.button !== 0) return;
-
-    enterBrowsing();
-    dragging = true;
-    dragStartX = event.clientX;
-    dragStartScroll = honorsViewport.scrollLeft;
-    lastPointerX = event.clientX;
-    suppressClick = false;
-    honorsViewport.classList.add("is-dragging");
-    try {
-      honorsViewport.setPointerCapture(event.pointerId);
-    } catch (error) {
-      /* older mobile browsers may not support pointer capture */
-    }
-    if (event.pointerType !== "touch") event.preventDefault();
-  });
-
-  honorsViewport.addEventListener("pointermove", function (event) {
-    if (isEditing()) return;
-
-    if (dragging) {
-      const dx = event.clientX - dragStartX;
-      if (Math.abs(dx) > 3) suppressClick = true;
-      lastPointerX = event.clientX;
-      honorsViewport.scrollLeft = dragStartScroll - dx;
-      if (event.pointerType === "touch" && Math.abs(dx) > 1) {
-        event.preventDefault();
-      }
-      return;
-    }
-
-    if (event.pointerType === "touch") return;
-
-    // Hover browse: moving the mouse left/right scrubs the honors row.
-    if (lastPointerX === null) {
-      lastPointerX = event.clientX;
-      return;
-    }
-    const dx = event.clientX - lastPointerX;
-    lastPointerX = event.clientX;
-    if (Math.abs(dx) < 1) return;
-    enterBrowsing();
-    honorsViewport.scrollLeft += dx;
-  });
-
-  const endDrag = function (event) {
-    if (!dragging) return;
-    dragging = false;
-    honorsViewport.classList.remove("is-dragging");
-    if (event) lastPointerX = event.clientX;
-    if (
-      event &&
-      honorsViewport.hasPointerCapture &&
-      honorsViewport.hasPointerCapture(event.pointerId)
-    ) {
-      try {
-        honorsViewport.releasePointerCapture(event.pointerId);
-      } catch (error) {
-        /* ignore */
-      }
-    }
-
-    // Touch has no hover: stay in manual mode after a swipe so the next swipe
-    // still works and the marquee does not pull the card away.
-    if (event && event.pointerType === "touch") {
-      lastPointerX = null;
-      return;
-    }
-
-    if (!honorsViewport.matches(":hover")) {
-      lastPointerX = null;
-      leaveBrowsing();
-    }
-  };
-
-  honorsViewport.addEventListener("pointerup", endDrag);
-  honorsViewport.addEventListener("pointercancel", endDrag);
-
-  honorsViewport.addEventListener(
-    "wheel",
-    function (event) {
-      if (isEditing()) return;
-      if (!(event.shiftKey || Math.abs(event.deltaX) > Math.abs(event.deltaY))) {
-        return;
-      }
-      enterBrowsing();
-      event.preventDefault();
-      honorsViewport.scrollLeft += event.deltaX || event.deltaY;
-    },
-    { passive: false }
-  );
-
-  honorsViewport.addEventListener(
-    "click",
-    function (event) {
-      if (!suppressClick) return;
+    // No capture, preventDefault or JS scroll on touch: native inertia and vertical page scroll remain intact.
+    viewport.addEventListener('pointerdown', e => {
       suppressClick = false;
-      event.preventDefault();
-      event.stopPropagation();
-    },
-    true
-  );
-}
+      if (e.pointerType !== 'mouse' || e.button !== 0 || maxScroll() < 2) return;
+      drag = {id:e.pointerId, x:e.clientX, start:viewport.scrollLeft, active:false};
+    });
+    viewport.addEventListener('pointermove', e => {
+      if (!drag || drag.id !== e.pointerId) return;
+      const dx = e.clientX - drag.x;
+      if (!drag.active && Math.abs(dx) < 6) return;
+      if (!drag.active) {
+        drag.active = true; viewport.classList.add('xlj-dragging');
+        try { viewport.setPointerCapture(e.pointerId); } catch (_) {}
+      }
+      suppressClick = true; viewport.scrollLeft = drag.start - dx;
+      e.preventDefault();
+    });
+    function finish(e) {
+      if (!drag || drag.id !== e.pointerId) return;
+      const active = drag.active, i = current(); drag = null;
+      viewport.classList.remove('xlj-dragging');
+      if (viewport.hasPointerCapture && viewport.hasPointerCapture(e.pointerId)) viewport.releasePointerCapture(e.pointerId);
+      if (active) go(i);
+    }
+    window.addEventListener('pointerup', finish);
+    window.addEventListener('pointercancel', finish);
+    viewport.addEventListener('dragstart', e => e.preventDefault());
+    viewport.addEventListener('click', e => {
+      if (suppressClick) { suppressClick = false; e.preventDefault(); e.stopImmediatePropagation(); }
+    }, true);
+    if (window.ResizeObserver) new ResizeObserver(schedule).observe(viewport);
+    window.addEventListener('resize', schedule);
+    document.querySelectorAll('[data-nav-link]').forEach(el => el.addEventListener('click', schedule));
+    schedule();
+  }
+  const honors = document.querySelector('[data-honors-viewport]');
+  const track = document.querySelector('[data-honors-track]');
+  if (honors && track) setupGallery(honors, track, false);
+  document.querySelectorAll('[data-event-card] .blog-banner-box').forEach(figure => setupGallery(figure, figure, true));
+
+  // Click/tap to view the original image without cropping it.
+  const viewer = document.createElement('dialog');
+  viewer.className = 'xlj-image-viewer';
+  if (typeof viewer.showModal !== 'function') return;
+  viewer.setAttribute('aria-label', '图片预览');
+  const close = button('关闭图片预览', '×');
+  const image = document.createElement('img');
+  viewer.append(close, image); document.body.appendChild(viewer);
+  close.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
+  viewer.addEventListener('close', () => { image.removeAttribute('src'); });
+  document.querySelectorAll('[data-event-card] .blog-banner-box img, .honor-photo img').forEach(img => {
+    img.tabIndex = 0; img.setAttribute('role', 'button');
+    img.setAttribute('aria-label', '放大查看：' + img.alt);
+    function open() { image.src = img.currentSrc || img.src; image.alt = img.alt; if (!viewer.open) viewer.showModal(); }
+    img.addEventListener('click', open);
+    img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
+  });
+})();
 
 
 // recruitment modal

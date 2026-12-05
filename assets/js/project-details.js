@@ -3,7 +3,7 @@
 'use strict';
 const products={
  'mcp-aiot':{url:'project-mcp-aiot.html',desc:'基于 MCP 协议的 AI 多模态智能控制终端，实现大模型与物理硬件的深度联动。',tags:['STM32','MCP','AIoT']},
- 'aipi-clock-mini':{url:'project-aipi-clock-mini.html',desc:'基于 RISC-V 与 LVGL 的迷你智能网络时钟，支持自动校时与个性化显示。',tags:['BL602','LVGL','Wi-Fi'],image:'./assets/images/web-preview/project-details/clock-product.png.webp',remote:'https://raw.githubusercontent.com/XEMOWO/AiPi-Clock-Mini/main/images/WB2%E6%97%B6%E9%92%9F%E5%9B%BE.png'}
+ 'aipi-clock-mini':{url:'project-aipi-clock-mini.html',desc:'基于 RISC-V 与 LVGL 的迷你智能网络时钟，支持自动校时与个性化显示。',tags:['BL602','LVGL','Wi-Fi'],image:'./assets/images/web-preview/project-details/clock-product.png.webp?v=2',remote:'https://raw.githubusercontent.com/XEMOWO/AiPi-Clock-Mini/main/images/WB2%E6%97%B6%E9%92%9F%E5%9B%BE.png'}
 };
 function prepareImage(img, remote){
  if(!img||!remote||img.dataset.xljImageReady)return;

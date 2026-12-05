@@ -3378,3 +3378,19 @@ body.recruit-open { overflow: hidden; }
 /* Readable page count; no change to gallery structure. */
 .xlj-gallery-controls .xlj-gallery-count { color: #c9c9c9; }
 
+/* XLJ performance v2 */
+/* Preserve wallpaper and dark palette while avoiding live background blur. */
+.sidebar, article, .navbar, .recruit-modal, .recruit-close {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+.sidebar, article { background: rgba(30,30,32,.94); }
+.navbar { background: rgba(30,30,32,.98); }
+.site-bg::before { transform: none; transition: none; }
+article.active { animation: none !important; }
+.project-img .project-img-blur { display: none !important; }
+img[data-xlj-load-src]:not([src]) { color: transparent; }
+@media (max-width: 580px) {
+  .navbar-list { gap: 0; justify-content: space-evenly; }
+  .navbar-link[data-nav-target="honors"] { white-space: nowrap; font-size: clamp(9px, 2.55vw, 12px); }
+}

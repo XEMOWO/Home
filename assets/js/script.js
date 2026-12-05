@@ -8,10 +8,11 @@ const siteBg = document.querySelector("[data-site-bg]");
 
 if (siteBg) {
   const loadWallpaper = function () {
+    if (navigator.connection && navigator.connection.saveData) return;
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
     const wallpaperUrl = isMobile
-      ? "https://bingw.jasonzeng.dev/?w=1280&h=720&qlt=70&index=random&_=" + Math.floor(Date.now() / 86400000)
-      : "https://bingw.jasonzeng.dev/?w=1920&h=1080&qlt=70&index=random&_=" + Math.floor(Date.now() / 86400000);
+      ? "https://bingw.jasonzeng.dev/?w=640&h=360&qlt=55&index=random&_=" + Math.floor(Date.now() / 86400000)
+      : "https://bingw.jasonzeng.dev/?w=960&h=540&qlt=60&index=random&_=" + Math.floor(Date.now() / 86400000);
 
     // The wallpaper is decoration: load it after the page content so it does
     // not compete with fonts/icons on a slow mobile connection.
@@ -27,10 +28,10 @@ if (siteBg) {
   };
 
   if (document.readyState === "complete") {
-    if (window.requestIdleCallback) window.requestIdleCallback(loadWallpaper, {timeout:2000}); else window.setTimeout(loadWallpaper, 700);
+    window.setTimeout(function(){ if (window.requestIdleCallback) window.requestIdleCallback(loadWallpaper, {timeout:3000}); else loadWallpaper(); }, 1800);
   } else {
     window.addEventListener("load", function () {
-      if (window.requestIdleCallback) window.requestIdleCallback(loadWallpaper, {timeout:2000}); else window.setTimeout(loadWallpaper, 700);
+      window.setTimeout(function(){ if (window.requestIdleCallback) window.requestIdleCallback(loadWallpaper, {timeout:3000}); else loadWallpaper(); }, 1800);
     }, { once: true });
   }
 }
@@ -116,7 +117,7 @@ const safeProjectUrl = function (value) {
 };
 
 /* XLJ preview map start */
-const xljPreviewImages = {"./assets/images/projects/project-20261203-105901-e693.jpg": "./assets/images/web-preview/projects/project-20261203-105901-e693.jpg.webp", "./assets/images/project-details/architecture.png": "./assets/images/web-preview/project-details/architecture.png.webp", "./assets/images/project-details/pcb-v3.png": "./assets/images/web-preview/project-details/pcb-v3.png.webp", "./assets/images/project-details/cad-front.png": "./assets/images/web-preview/project-details/cad-front.png.webp", "./assets/images/project-details/cad-assembly.png": "./assets/images/web-preview/project-details/cad-assembly.png.webp", "./assets/images/project-details/cad-detail.png": "./assets/images/web-preview/project-details/cad-detail.png.webp", "./assets/images/project-details/pcb-iteration.png": "./assets/images/web-preview/project-details/pcb-iteration.png.webp", "./assets/images/project-details/enclosure-v1.png": "./assets/images/web-preview/project-details/enclosure-v1.png.webp", "./assets/images/project-details/power-meter.jpg": "./assets/images/web-preview/project-details/power-meter.jpg.webp", "./assets/images/project-details/thermal-a.png": "./assets/images/web-preview/project-details/thermal-a.png.webp", "./assets/images/project-details/thermal-b.png": "./assets/images/web-preview/project-details/thermal-b.png.webp", "./assets/images/project-details/clock-product.png": "./assets/images/web-preview/project-details/clock-product.png.webp"};
+const xljPreviewImages = {"./assets/images/projects/project-20261203-105901-e693.jpg": "./assets/images/web-preview/projects/project-20261203-105901-e693.jpg.webp?v=2", "./assets/images/project-details/architecture.png": "./assets/images/web-preview/project-details/architecture.png.webp?v=2", "./assets/images/project-details/pcb-v3.png": "./assets/images/web-preview/project-details/pcb-v3.png.webp?v=2", "./assets/images/project-details/cad-front.png": "./assets/images/web-preview/project-details/cad-front.png.webp?v=2", "./assets/images/project-details/cad-assembly.png": "./assets/images/web-preview/project-details/cad-assembly.png.webp?v=2", "./assets/images/project-details/cad-detail.png": "./assets/images/web-preview/project-details/cad-detail.png.webp?v=2", "./assets/images/project-details/pcb-iteration.png": "./assets/images/web-preview/project-details/pcb-iteration.png.webp?v=2", "./assets/images/project-details/enclosure-v1.png": "./assets/images/web-preview/project-details/enclosure-v1.png.webp?v=2", "./assets/images/project-details/test-bench.jpg": "./assets/images/web-preview/project-details/test-bench.jpg.webp?v=2", "./assets/images/project-details/power-meter.jpg": "./assets/images/web-preview/project-details/power-meter.jpg.webp?v=2", "./assets/images/project-details/thermal-a.png": "./assets/images/web-preview/project-details/thermal-a.png.webp?v=2", "./assets/images/project-details/thermal-b.png": "./assets/images/web-preview/project-details/thermal-b.png.webp?v=2", "./assets/images/project-details/clock-product.png": "./assets/images/web-preview/project-details/clock-product.png.webp?v=2"};
 /* XLJ preview map end */
 const renderProjects = function (data) {
   const projects = data && Array.isArray(data.projects) ? data.projects : [];
@@ -151,20 +152,12 @@ const renderProjects = function (data) {
 
       // The card keeps the whole crop visible; a blurred copy fills the
       // letterbox area instead of cropping the image a second time.
-      const backdrop = document.createElement("img");
-      backdrop.className = "project-img-blur";
-      backdrop.src = imageSrc;
-      backdrop.alt = "";
-      backdrop.loading = "lazy";
-      backdrop.decoding = "async";
-      backdrop.setAttribute("aria-hidden", "true");
 
       const image = document.createElement("img");
       image.src = imageSrc;
       image.alt = project.title || "";
       image.loading = "lazy";
       image.decoding = "async";
-      figure.appendChild(backdrop);
       figure.appendChild(image);
 
       const body = document.createElement("div");
@@ -432,7 +425,7 @@ for (let i = 0; i < backMembersBtns.length; i++) {
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
   viewer.addEventListener('close', () => { image.removeAttribute('src'); });
   document.querySelectorAll('[data-event-card] .blog-banner-box img, .honor-photo img').forEach(img => {
-    if (img.dataset.xljOriginal) { const fallback = () => { if (img.dataset.xljOriginal && !img.dataset.xljTriedOriginal) { img.dataset.xljTriedOriginal = '1'; img.src = img.dataset.xljOriginal; } }; img.addEventListener('error', fallback); if (img.complete && !img.naturalWidth) fallback(); }
+    if (img.dataset.xljOriginal) { const fallback = () => { if (img.dataset.xljOriginal && !img.dataset.xljTriedOriginal) { img.dataset.xljTriedOriginal = '1'; img.src = img.dataset.xljOriginal; } }; img.addEventListener('error', fallback); if (img.getAttribute('src') && img.complete && !img.naturalWidth) fallback(); }
     img.tabIndex = 0; img.setAttribute('role', 'button');
     img.setAttribute('aria-label', '放大查看：' + img.alt);
     function open() { image.src = img.dataset.xljOriginal || img.currentSrc || img.src; image.alt = img.alt; if (!viewer.open) viewer.showModal(); }

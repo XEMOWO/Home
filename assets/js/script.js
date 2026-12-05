@@ -10,8 +10,8 @@ if (siteBg) {
   const loadWallpaper = function () {
     const isMobile = window.matchMedia("(max-width: 768px)").matches;
     const wallpaperUrl = isMobile
-      ? "https://bingw.jasonzeng.dev/?w=1280&h=720&qlt=70&index=random&_=" + Date.now()
-      : "https://bingw.jasonzeng.dev/?w=1920&h=1080&qlt=70&index=random&_=" + Date.now();
+      ? "https://bingw.jasonzeng.dev/?w=1280&h=720&qlt=70&index=random&_=" + Math.floor(Date.now() / 86400000)
+      : "https://bingw.jasonzeng.dev/?w=1920&h=1080&qlt=70&index=random&_=" + Math.floor(Date.now() / 86400000);
 
     // The wallpaper is decoration: load it after the page content so it does
     // not compete with fonts/icons on a slow mobile connection.
@@ -27,10 +27,10 @@ if (siteBg) {
   };
 
   if (document.readyState === "complete") {
-    window.setTimeout(loadWallpaper, 250);
+    if (window.requestIdleCallback) window.requestIdleCallback(loadWallpaper, {timeout:2000}); else window.setTimeout(loadWallpaper, 700);
   } else {
     window.addEventListener("load", function () {
-      window.setTimeout(loadWallpaper, 250);
+      if (window.requestIdleCallback) window.requestIdleCallback(loadWallpaper, {timeout:2000}); else window.setTimeout(loadWallpaper, 700);
     }, { once: true });
   }
 }
@@ -115,6 +115,9 @@ const safeProjectUrl = function (value) {
   }
 };
 
+/* XLJ preview map start */
+const xljPreviewImages = {"./assets/images/projects/project-20261203-105901-e693.jpg": "./assets/images/web-preview/projects/project-20261203-105901-e693.jpg.webp", "./assets/images/project-details/architecture.png": "./assets/images/web-preview/project-details/architecture.png.webp", "./assets/images/project-details/pcb-v3.png": "./assets/images/web-preview/project-details/pcb-v3.png.webp", "./assets/images/project-details/cad-front.png": "./assets/images/web-preview/project-details/cad-front.png.webp", "./assets/images/project-details/cad-assembly.png": "./assets/images/web-preview/project-details/cad-assembly.png.webp", "./assets/images/project-details/cad-detail.png": "./assets/images/web-preview/project-details/cad-detail.png.webp", "./assets/images/project-details/pcb-iteration.png": "./assets/images/web-preview/project-details/pcb-iteration.png.webp", "./assets/images/project-details/enclosure-v1.png": "./assets/images/web-preview/project-details/enclosure-v1.png.webp", "./assets/images/project-details/power-meter.jpg": "./assets/images/web-preview/project-details/power-meter.jpg.webp", "./assets/images/project-details/thermal-a.png": "./assets/images/web-preview/project-details/thermal-a.png.webp", "./assets/images/project-details/thermal-b.png": "./assets/images/web-preview/project-details/thermal-b.png.webp", "./assets/images/project-details/clock-product.png": "./assets/images/web-preview/project-details/clock-product.png.webp"};
+/* XLJ preview map end */
 const renderProjects = function (data) {
   const projects = data && Array.isArray(data.projects) ? data.projects : [];
   projectsData = { projects };
@@ -141,7 +144,8 @@ const renderProjects = function (data) {
       item.dataset.projectItem = "";
       item.dataset.projectId = String(project.id || "");
 
-      const imageSrc = project._previewImage || project.image || "";
+      const originalImageSrc = project._previewImage || project.image || "";
+      const imageSrc = xljPreviewImages[originalImageSrc] || originalImageSrc;
       const figure = document.createElement("figure");
       figure.className = "project-img";
 
@@ -152,12 +156,14 @@ const renderProjects = function (data) {
       backdrop.src = imageSrc;
       backdrop.alt = "";
       backdrop.loading = "lazy";
+      backdrop.decoding = "async";
       backdrop.setAttribute("aria-hidden", "true");
 
       const image = document.createElement("img");
       image.src = imageSrc;
       image.alt = project.title || "";
       image.loading = "lazy";
+      image.decoding = "async";
       figure.appendChild(backdrop);
       figure.appendChild(image);
 
@@ -208,7 +214,7 @@ const renderProjects = function (data) {
 };
 
 const loadProjects = function () {
-  fetch("./assets/data/projects.json", { cache: "no-store" })
+  fetch("./assets/data/projects.json")
     .then(function (response) {
       if (!response.ok) throw new Error("HTTP " + response.status);
       return response.json();
@@ -325,8 +331,23 @@ for (let i = 0; i < backMembersBtns.length; i++) {
     viewport.after(controls);
     let frame = 0, drag = null, suppressClick = false;
     const maxScroll = () => Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-    const offset = (slide) => slide.getBoundingClientRect().left - viewport.getBoundingClientRect().left + viewport.scrollLeft - viewport.clientLeft;
-    const positions = () => slides.map(s => Math.min(maxScroll(), Math.max(0, offset(s))));
+    // XLJ performance v1: cache geometry until resize or page activation.
+    let geometry = null;
+    function measure() {
+      const width = viewport.clientWidth;
+      if (geometry && geometry.width === width) return geometry;
+      const left = viewport.getBoundingClientRect().left, x = viewport.scrollLeft;
+      const edge = viewport.clientLeft, max = maxScroll();
+      const items = slides.map(slide => {
+        const r = slide.getBoundingClientRect();
+        return {offset:r.left-left+x-edge, width:r.width};
+      });
+      const g = {width, max, items, points:items.map(r=>Math.min(max,Math.max(0,r.offset)))};
+      if (width) geometry = g;
+      return g;
+    }
+    const positions = () => measure().points;
+    function invalidate() { geometry = null; schedule(); }
     function current() {
       const x = Math.max(0, viewport.scrollLeft), points = positions();
       let best = 0;
@@ -336,12 +357,12 @@ for (let i = 0; i < backMembersBtns.length; i++) {
     function refresh() {
       frame = 0;
       if (!viewport.clientWidth) return;
-      const i = current(), max = maxScroll(), x = viewport.scrollLeft;
+      const g = measure(), i = current(), max = g.max, x = viewport.scrollLeft;
       controls.hidden = slides.length < 2 || max < 2;
       prev.disabled = x <= 2; next.disabled = x >= max - 2;
       if (isEvent) status.textContent = (i + 1) + ' / ' + slides.length;
       else {
-        const end = slides.reduce((n, slide, j) => offset(slide) + slide.getBoundingClientRect().width <= x + viewport.clientWidth + 2 ? j + 1 : n, i + 1);
+        const end = g.items.reduce((n, r, j) => r.offset + r.width <= x + g.width + 2 ? j + 1 : n, i + 1);
         status.textContent = (end > i + 1 ? (i + 1) + '–' + end : i + 1) + ' / ' + slides.length;
       }
       dotButtons.forEach((dot, j) => { dot.classList.toggle('is-current', j === i); if (j === i) dot.setAttribute('aria-current', 'true'); else dot.removeAttribute('aria-current'); });
@@ -389,9 +410,9 @@ for (let i = 0; i < backMembersBtns.length; i++) {
     viewport.addEventListener('click', e => {
       if (suppressClick) { suppressClick = false; e.preventDefault(); e.stopImmediatePropagation(); }
     }, true);
-    if (window.ResizeObserver) new ResizeObserver(schedule).observe(viewport);
-    window.addEventListener('resize', schedule);
-    document.querySelectorAll('[data-nav-link]').forEach(el => el.addEventListener('click', schedule));
+    if (window.ResizeObserver) { const ro = new ResizeObserver(invalidate); ro.observe(viewport); if (track !== viewport) ro.observe(track); }
+    window.addEventListener('resize', invalidate);
+    document.querySelectorAll('[data-nav-link]').forEach(el => el.addEventListener('click', invalidate));
     schedule();
   }
   const honors = document.querySelector('[data-honors-viewport]');
@@ -411,9 +432,10 @@ for (let i = 0; i < backMembersBtns.length; i++) {
   viewer.addEventListener('click', e => { if (e.target === viewer) viewer.close(); });
   viewer.addEventListener('close', () => { image.removeAttribute('src'); });
   document.querySelectorAll('[data-event-card] .blog-banner-box img, .honor-photo img').forEach(img => {
+    if (img.dataset.xljOriginal) { const fallback = () => { if (img.dataset.xljOriginal && !img.dataset.xljTriedOriginal) { img.dataset.xljTriedOriginal = '1'; img.src = img.dataset.xljOriginal; } }; img.addEventListener('error', fallback); if (img.complete && !img.naturalWidth) fallback(); }
     img.tabIndex = 0; img.setAttribute('role', 'button');
     img.setAttribute('aria-label', '放大查看：' + img.alt);
-    function open() { image.src = img.currentSrc || img.src; image.alt = img.alt; if (!viewer.open) viewer.showModal(); }
+    function open() { image.src = img.dataset.xljOriginal || img.currentSrc || img.src; image.alt = img.alt; if (!viewer.open) viewer.showModal(); }
     img.addEventListener('click', open);
     img.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
@@ -466,40 +488,8 @@ if (recruitModal) {
 }
 
 
-// page loader: wait for the page, local fonts and icon component
+// page loader: never wait for unrelated image, font or project requests.
 (function () {
   const pageLoader = document.querySelector("[data-page-loader]");
-  if (!pageLoader) return;
-
-  const startedAt = Date.now();
-  let finished = false;
-
-  const hidePageLoader = function () {
-    if (finished) return;
-    finished = true;
-    pageLoader.classList.add("is-loaded");
-    window.setTimeout(function () { pageLoader.remove(); }, 650);
-  };
-
-  const finish = function () {
-    const wait = Math.max(0, 450 - (Date.now() - startedAt));
-    window.setTimeout(hidePageLoader, wait);
-  };
-
-  const pageLoad = new Promise(function (resolve) {
-    if (document.readyState === "complete") resolve();
-    else window.addEventListener("load", resolve, { once: true });
-  });
-
-  const fontsReady = document.fonts && document.fonts.ready
-    ? document.fonts.ready.catch(function () {})
-    : Promise.resolve();
-
-  const iconsReady = window.customElements && customElements.whenDefined
-    ? customElements.whenDefined("ion-icon").catch(function () {})
-    : Promise.resolve();
-
-  const projectsReady = window.XW_PROJECTS ? window.XW_PROJECTS.ready : Promise.resolve();
-  Promise.all([pageLoad, fontsReady, iconsReady, projectsReady]).then(finish).catch(finish);
-  window.setTimeout(hidePageLoader, 6000);
+  if (pageLoader) pageLoader.remove();
 })();

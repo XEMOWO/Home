@@ -97,3 +97,19 @@ body.xlj-detail {--gold:#f3c875;--muted:#aaa9a5;--line:#ffffff12;--surface:#1c1d
 @media(prefers-reduced-motion:reduce){.xlj-detail .xlj-reveal{animation:none}.xlj-product,.xlj-btn{transition:none!important}}
 
 [data-project-groups] .xlj-media-missing {min-height:100%;display:grid;place-items:center;padding:18px;color:#c2bbae;font-size:13px;text-align:center;}
+/* XLJ performance v1 */
+/* Preserve the existing theme; remove expensive compositing on touch devices. */
+@media (max-width: 768px), (pointer: coarse) {
+  .sidebar, article, .navbar, .recruit-modal, .recruit-close,
+  .xlj-top, .xlj-jump {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .navbar { background: rgba(30, 30, 32, .97); }
+  .project-img img.project-img-blur { display: none; }
+  .site-bg::before { transform: none; transition: none; }
+  .xlj-section, .xlj-section.xlj-reveal { animation: none !important; }
+}
+/* Readable page count; no change to gallery structure. */
+.xlj-gallery-controls .xlj-gallery-count { color: #c9c9c9; }
+

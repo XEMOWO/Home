@@ -3362,3 +3362,19 @@ body.recruit-open { overflow: hidden; }
     white-space: nowrap;
     text-align: left;
 }
+/* XLJ performance v1 */
+/* Preserve the existing theme; remove expensive compositing on touch devices. */
+@media (max-width: 768px), (pointer: coarse) {
+  .sidebar, article, .navbar, .recruit-modal, .recruit-close,
+  .xlj-top, .xlj-jump {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .navbar { background: rgba(30, 30, 32, .97); }
+  .project-img img.project-img-blur { display: none; }
+  .site-bg::before { transform: none; transition: none; }
+  .xlj-section, .xlj-section.xlj-reveal { animation: none !important; }
+}
+/* Readable page count; no change to gallery structure. */
+.xlj-gallery-controls .xlj-gallery-count { color: #c9c9c9; }
+

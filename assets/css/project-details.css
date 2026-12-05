@@ -113,3 +113,11 @@ body.xlj-detail {--gold:#f3c875;--muted:#aaa9a5;--line:#ffffff12;--surface:#1c1d
 /* Readable page count; no change to gallery structure. */
 .xlj-gallery-controls .xlj-gallery-count { color: #c9c9c9; }
 
+/* XLJ performance v2 */
+.xlj-top,.xlj-jump { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+.xlj-detail .xlj-reveal { animation:none !important; }
+img[data-xlj-load-src]:not([src]) { color:transparent; }
+.xlj-media img[data-xlj-load-src]:not([src]) { min-height: 140px; }
+.xlj-media img { height:auto; }
+.xlj-gallery .xlj-media img { height:280px; }
+@media(max-width:760px){.xlj-gallery .xlj-media img{height:245px;}}

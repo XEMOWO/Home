@@ -3430,19 +3430,15 @@ img[data-xlj-load-src]:not([src]) { color: transparent; }
 
 .sidebar,
 article {
-  --xlj-panel-edge: linear-gradient(
-    145deg,
-    rgba(255, 255, 255, 0.24),
-    rgba(255, 255, 255, 0.015) 42%,
-    rgba(255, 255, 255, 0) 72%
-  );
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  outline: 1px solid rgba(240, 202, 140, 0.07);
+  outline-offset: -10px;
   background:
-    radial-gradient(120% 90% at 100% 0%, rgba(232, 180, 90, 0.055), transparent 46%) padding-box,
-    linear-gradient(165deg, rgba(32, 32, 35, 0.97) 0%, rgba(22, 22, 25, 0.975) 48%, rgba(15, 15, 17, 0.985) 100%) padding-box,
-    var(--xlj-panel-edge) border-box;
+    radial-gradient(120% 90% at 100% 0%, rgba(232, 180, 90, 0.055), transparent 46%),
+    linear-gradient(165deg, rgba(32, 32, 35, 0.97) 0%, rgba(22, 22, 25, 0.975) 48%, rgba(15, 15, 17, 0.985) 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.055),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.42),
     0 30px 80px rgba(0, 0, 0, 0.42);
 }
 
@@ -3471,33 +3467,32 @@ article {
 .honor-card,
 .project-item,
 .blog-post-item > .event-card-surface {
-  --xlj-card-surface: linear-gradient(
-    155deg,
-    rgba(255, 255, 255, 0.06),
-    rgba(255, 255, 255, 0.015) 58%,
-    rgba(255, 255, 255, 0.03)
-  );
-  --xlj-card-edge: linear-gradient(
-    140deg,
-    rgba(255, 255, 255, 0.30),
-    rgba(255, 255, 255, 0.025) 34%,
-    rgba(255, 255, 255, 0) 64%,
-    rgba(232, 180, 90, 0.10)
-  );
   position: relative;
-  border: 1px solid transparent;
+  border: 1px solid rgba(255, 255, 255, 0.035);
+  outline: 1px solid rgba(240, 202, 140, 0.16);
+  outline-offset: -7px;
   background:
-    var(--xlj-card-surface) padding-box,
-    var(--xlj-card-edge) border-box;
+    linear-gradient(
+      155deg,
+      rgba(31, 31, 35, 0.98),
+      rgba(21, 21, 24, 0.985) 58%,
+      rgba(26, 26, 30, 0.98)
+    );
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07),
+    0 0 0 1px rgba(0, 0, 0, 0.28),
+    0 0 24px rgba(232, 180, 90, 0.04),
     0 18px 40px rgba(0, 0, 0, 0.22);
   transition:
     transform 0.45s var(--xlj-ease),
+    border-color 0.45s ease,
+    outline-color 0.45s ease,
     box-shadow 0.45s ease;
 }
 
 .service-item::before,
+.member-card::before,
+.honor-card::before,
 .project-item::before,
 .blog-post-item > .event-card-surface::before {
   display: none;
@@ -3510,10 +3505,13 @@ article {
 .project-item:hover,
 .blog-post-item > .event-card-surface:hover {
   transform: translateY(-4px);
+  border-color: rgba(232, 180, 90, 0.20);
+  outline-color: rgba(240, 202, 140, 0.42);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 26px 60px rgba(0, 0, 0, 0.36),
-    0 0 0 1px rgba(232, 180, 90, 0.22);
+    0 0 0 1px rgba(232, 180, 90, 0.22),
+    0 0 40px rgba(232, 180, 90, 0.10);
 }
 
 .service-item::after,
@@ -3567,10 +3565,17 @@ article {
 /* project detail hover is declared later in project-details.css */
 .main-content .project-item.xlj-product:hover {
   transform: translateY(-4px);
+  border-color: rgba(232, 180, 90, 0.20);
+  outline-color: rgba(240, 202, 140, 0.42);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.08),
     0 26px 60px rgba(0, 0, 0, 0.36),
     0 0 0 1px rgba(232, 180, 90, 0.22);
+}
+
+.member-card:focus-visible {
+  outline: 2px solid var(--xlj-warm);
+  outline-offset: 3px;
 }
 
 /* --- reveal & page transition ------------------------------------------ */
@@ -3606,4 +3611,12 @@ article {
   }
 
   .main-content > article.active.xlj-page-enter { animation: none !important; }
+
+  .service-item::before,
+  .member-card::before,
+  .honor-card::before,
+  .project-item::before,
+  .blog-post-item > .event-card-surface::before {
+    animation: none !important;
+  }
 }

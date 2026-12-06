@@ -243,6 +243,57 @@ const formBtn = document.querySelector("[data-form-btn]");
 const formStatus = document.querySelector("[data-form-status]");
 const formEndpoint = "https://formsubmit.co/ajax/xemowo@qq.com";
 
+const toast = document.querySelector("[data-toast]");
+let toastTimer = 0;
+
+const showToast = function (text) {
+  if (!toast) return;
+  toast.textContent = text;
+  toast.classList.add("is-visible");
+  window.clearTimeout(toastTimer);
+  toastTimer = window.setTimeout(function () {
+    toast.classList.remove("is-visible");
+  }, 2400);
+};
+
+const copyText = function (text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise(function (resolve, reject) {
+    const input = document.createElement("textarea");
+    input.value = text;
+    input.style.position = "fixed";
+    input.style.left = "-9999px";
+    document.body.appendChild(input);
+    input.select();
+    try {
+      document.execCommand("copy") ? resolve() : reject(new Error("copy failed"));
+    } catch (error) {
+      reject(error);
+    }
+    document.body.removeChild(input);
+  });
+};
+
+document.addEventListener("click", function (event) {
+  const target = event.target.closest("[data-copy-email]");
+  if (!target) return;
+  event.preventDefault();
+  const email = target.getAttribute("data-copy-email");
+  copyText(email)
+    .then(function () { showToast("邮箱已复制：" + email); })
+    .catch(function () {
+      window.location.href = "mailto:" + email;
+      showToast("正在打开邮件客户端…");
+    });
+});
+
+Array.prototype.forEach.call(
+  document.querySelectorAll("[data-copy-email]"),
+  function (el) { if (!el.title) el.title = "点击复制邮箱"; }
+);
+
 const setFormStatus = function (text, kind) {
   if (!formStatus) return;
   formStatus.textContent = text || "";
@@ -324,7 +375,7 @@ if (form) {
       })
       .then(function () {
         form.reset();
-        setFormStatus("留言已发送，谢谢！我们会尽快回复。", "success");
+        setFormStatus("留言已发送到 xemowo@qq.com，谢谢！", "success");
         if (label) label.textContent = "已发送";
         window.setTimeout(function () {
           if (label) label.textContent = "发送留言";

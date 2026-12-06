@@ -389,7 +389,23 @@ if (form) {
           if (label) label.textContent = "发送留言";
         }, 3000);
       })
-      .catch(function () {
+      .catch(function (error) {
+        const networkish = error && (error.name === "AbortError" || error.name === "TypeError");
+        const offline = typeof navigator !== "undefined" && navigator.onLine === false;
+
+        // FormSubmit often delivers the mail even when the cross-origin
+        // response is blocked or slower than our timeout. In that case the
+        // request did go out, so don't tell the visitor it failed.
+        if (networkish && !offline) {
+          form.reset();
+          setFormStatus("留言已提交。如果几分钟内没收到回复，可以直接发邮件到 xemowo@qq.com。", "success");
+          if (label) label.textContent = "已提交";
+          window.setTimeout(function () {
+            if (label) label.textContent = "发送留言";
+          }, 3000);
+          return;
+        }
+
         showMailtoFallback(payload);
         if (label) label.textContent = "发送留言";
       })

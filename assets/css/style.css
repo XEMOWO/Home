@@ -4009,3 +4009,84 @@ html.xlj-bg-paused .xlj-bg-glow {
   opacity: 0.55;
   pointer-events: none;
 }
+
+/* message board labels, clickable email, toast */
+
+.form-contact-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px;
+  margin: -4px 0 22px;
+  color: var(--xlj-muted);
+  font-size: 13px;
+}
+
+.form-email-copy {
+  color: var(--xlj-warm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: copy;
+}
+
+.form-copy-hint {
+  color: var(--xlj-faint);
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.form-field--message { margin-bottom: 25px; }
+
+.form-label {
+  color: var(--xlj-paper);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.form-hint {
+  color: var(--xlj-faint);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.form-field .form-input { width: 100%; }
+
+.form-field--message textarea.form-input { margin-bottom: 0; }
+
+.xlj-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 36px;
+  z-index: 10050;
+  max-width: min(90vw, 480px);
+  padding: 11px 18px;
+  border: 1px solid rgba(232, 180, 90, 0.28);
+  border-radius: 999px;
+  background: rgba(14, 14, 18, 0.94);
+  color: var(--xlj-paper);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translate(-50%, 10px);
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.xlj-toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+@media (max-width: 768px) {
+  .xlj-toast { bottom: 86px; }
+}

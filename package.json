@@ -1,0 +1,11 @@
+{
+  "name": "xlj-home",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.14"
+  }
+}

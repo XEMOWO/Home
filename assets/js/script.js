@@ -241,7 +241,7 @@ const form = document.querySelector("[data-form]");
 const formInputs = document.querySelectorAll("[data-form-input]");
 const formBtn = document.querySelector("[data-form-btn]");
 const formStatus = document.querySelector("[data-form-status]");
-const formEndpoint = "https://formsubmit.co/ajax/xemowo@qq.com";
+const formEndpoint = "/api/message";
 
 const toast = document.querySelector("[data-toast]");
 let toastTimer = 0;
@@ -354,10 +354,7 @@ if (form) {
       name: String(data.get("name") || "").trim(),
       email: String(data.get("email") || "").trim(),
       message: String(data.get("message") || "").trim(),
-      _subject: "XLJ 工作室留言板新留言",
-      _template: "table",
-      _captcha: "false",
-      _replyto: String(data.get("email") || "").trim()
+      _honey: ""
     };
 
     const label = formBtn ? formBtn.querySelector("span") : null;
@@ -366,7 +363,7 @@ if (form) {
     setFormStatus("正在发送…");
 
     const controller = new AbortController();
-    const sendTimer = window.setTimeout(function () { controller.abort(); }, 12000);
+    const sendTimer = window.setTimeout(function () { controller.abort(); }, 20000);
 
     fetch(formEndpoint, {
       method: "POST",

@@ -15,7 +15,7 @@
   <!--
     - custom css link
   -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=10">
+  <link rel="stylesheet" href="./assets/css/style.css?v=11">
   <link rel="preload" href="./assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/xlj-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/xlj-serif-bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -223,7 +223,7 @@
           </li>
 
           <li class="navbar-item">
-            <button class="navbar-link" data-nav-link data-nav-target="contact">联系我们</button>
+            <button class="navbar-link" data-nav-link data-nav-target="contact">留言板</button>
           </li>
 
         </ul>
@@ -1408,32 +1408,35 @@
       <article class="contact" data-page="contact">
 
         <header>
-          <h2 class="h2 article-title">联系我们</h2>
+          <h2 class="h2 article-title">留言板</h2>
         </header>
-
-        <section class="mapbox" data-mapbox>
-          <figure>
-            <img src="./assets/images/map-shenzhen.jpg" alt="深圳地图" loading="lazy">
-          </figure>
-        </section>
 
         <section class="contact-form">
 
-          <h3 class="h3 form-title">合作咨询</h3>
+          <p class="form-lead">有项目合作、技术交流，或者想加入 XLJ，欢迎留言。留言会直接发送到我们的邮箱，不会在页面公开展示。</p>
 
-          <form action="#" class="form" data-form>
+          <h3 class="h3 form-title">给我们留言</h3>
+
+          <form action="https://formsubmit.co/xemowo@qq.com" method="POST" class="form" data-form>
+
+            <input type="hidden" name="_subject" value="XLJ 工作室留言板新留言">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <div class="input-wrapper">
-              <input type="text" name="fullname" class="form-input" placeholder="你的姓名" required data-form-input>
+              <input type="text" name="name" class="form-input" placeholder="你的姓名" required data-form-input>
 
               <input type="email" name="email" class="form-input" placeholder="邮箱地址" required data-form-input>
             </div>
 
-            <textarea name="message" class="form-input" placeholder="留言内容" required data-form-input></textarea>
+            <textarea name="message" class="form-input" placeholder="想说的话" required data-form-input></textarea>
+
+            <p class="form-status" data-form-status role="status" aria-live="polite"></p>
 
             <button class="form-btn" type="submit" disabled data-form-btn>
               <ion-icon src="./assets/icons/paper-plane.svg"></ion-icon>
-              <span>发送消息</span>
+              <span>发送留言</span>
             </button>
 
           </form>
@@ -1564,7 +1567,7 @@
       </div>
     </div>
   </div>
-  <script src="./assets/js/script.js?v=8"></script>
+  <script src="./assets/js/script.js?v=9"></script>
 
   <!--
     - ionicon link

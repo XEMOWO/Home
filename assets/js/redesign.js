@@ -62,7 +62,6 @@
     });
 
     var targets = scope.querySelectorAll([
-      ':scope > header',
       '.about-text',
       '.service-title',
       '.service-item',
@@ -70,13 +69,19 @@
       '.project-item',
       '.blog-post-item',
       '.timeline-item',
-      '.resume-header',
       '.contact-form',
       '.mapbox'
     ].join(','));
 
     Array.prototype.forEach.call(targets, function (el) {
       if (!el.classList.contains('xlj-reveal')) el.classList.add('xlj-reveal');
+    });
+  }
+
+  function revealAll(scope) {
+    if (!scope) return;
+    Array.prototype.forEach.call(scope.querySelectorAll('.xlj-reveal'), function (el) {
+      el.classList.add('is-in');
     });
   }
 
@@ -264,12 +269,8 @@
 
     if (resetScroll && article.scrollTop) article.scrollTop = 0;
 
-    article.classList.add('xlj-page-enter');
-    window.setTimeout(function () {
-      article.classList.remove('xlj-page-enter');
-    }, 500);
-
     tagReveals(article);
+    revealAll(article);
     prepareCounts(article);
     initRevealObserver();
     initCountObserver();
@@ -285,6 +286,29 @@
     });
   }
 
+  /* Instantly populate the target page before script.js swaps it in.
+     This avoids a blank frame / flicker when changing tabs. */
+  document.addEventListener('click', function (event) {
+    if (isReduced() || !(event.target instanceof Element)) return;
+    var trigger = event.target.closest(
+      '[data-nav-link], [data-member-card], [data-back-members]'
+    );
+    if (!trigger) return;
+
+    var targetPage = trigger.getAttribute('data-nav-target') ||
+      trigger.getAttribute('data-target') ||
+      (trigger.hasAttribute('data-back-members') ? 'members' : '');
+    if (!targetPage) return;
+
+    var target = document.querySelector(
+      '.main-content > article[data-page="' + targetPage + '"]'
+    );
+    if (!target) return;
+
+    tagReveals(target);
+    revealAll(target);
+  }, true);
+
   /* ---------------- boot ---------------- */
 
   function boot() {
@@ -292,7 +316,12 @@
     if (initialArticle) lastActivePage = initialArticle.dataset.page;
 
     prepareCounts(document);
-    tagReveals(initialArticle);
+    Array.prototype.forEach.call(
+      document.querySelectorAll('.main-content > article'),
+      function (article) {
+        tagReveals(article);
+      }
+    );
     initRevealObserver();
     initCountObserver();
     initLenis();

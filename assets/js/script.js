@@ -2,38 +2,27 @@
 
 
 
-// random Bing wallpaper (no key required)
-// 桌面 1920x1080、手机 1280x720，qlt=70 压缩，约 100~200 KB
+// local wallpapers: same-origin, pre-compressed WebP, no external API wait
 const siteBg = document.querySelector("[data-site-bg]");
 
 if (siteBg) {
-  const loadWallpaper = function () {
-    if (navigator.connection && navigator.connection.saveData) return;
-    const isMobile = window.matchMedia("(max-width: 768px)").matches;
-    const wallpaperUrl = isMobile
-      ? "https://bingw.jasonzeng.dev/?w=640&h=360&qlt=55&index=random&_=" + Math.floor(Date.now() / 86400000)
-      : "https://bingw.jasonzeng.dev/?w=960&h=540&qlt=60&index=random&_=" + Math.floor(Date.now() / 86400000);
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  const total = 4;
+  const index = 1 + Math.floor(Math.random() * total);
+  const wallpaperUrl = new URL(
+    "./assets/images/wallpapers/wallpaper-" + index + (isMobile ? "-mobile" : "") + ".webp",
+    document.baseURI
+  ).href;
 
-    // The wallpaper is decoration: load it after the page content so it does
-    // not compete with fonts/icons on a slow mobile connection.
-    const wallpaperImg = new Image();
-    wallpaperImg.fetchPriority = "low";
+  const wallpaperImg = new Image();
+  wallpaperImg.fetchPriority = "high";
 
-    wallpaperImg.onload = function () {
-      siteBg.style.setProperty("--wallpaper", `url("${wallpaperUrl}")`);
-      siteBg.classList.add("bg-ready");
-    };
-
-    wallpaperImg.src = wallpaperUrl;
+  wallpaperImg.onload = function () {
+    siteBg.style.setProperty("--wallpaper", 'url("' + wallpaperUrl + '")');
+    siteBg.classList.add("bg-ready");
   };
 
-  if (document.readyState === "complete") {
-    window.setTimeout(function(){ if (window.requestIdleCallback) window.requestIdleCallback(loadWallpaper, {timeout:3000}); else loadWallpaper(); }, 1800);
-  } else {
-    window.addEventListener("load", function () {
-      window.setTimeout(function(){ if (window.requestIdleCallback) window.requestIdleCallback(loadWallpaper, {timeout:3000}); else loadWallpaper(); }, 1800);
-    }, { once: true });
-  }
+  wallpaperImg.src = wallpaperUrl;
 }
 
 

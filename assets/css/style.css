@@ -3594,14 +3594,6 @@ article {
   transform: none;
 }
 
-.main-content > article.active.xlj-page-enter {
-  animation: xljPageIn 0.45s var(--xlj-ease) !important;
-}
-
-@keyframes xljPageIn {
-  from { opacity: 0; transform: translateY(8px); }
-  to { opacity: 1; transform: none; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   .xlj-reveal {
@@ -3610,7 +3602,6 @@ article {
     transition: none;
   }
 
-  .main-content > article.active.xlj-page-enter { animation: none !important; }
 
   .service-item::before,
   .member-card::before,
@@ -3793,3 +3784,12 @@ article {
 
   .navbar { background: rgba(10, 10, 14, 0.78) !important; }
 }
+
+
+/* keep the scrollbar gutter stable between pages to avoid a width jump */
+@media (min-width: 1250px) {
+  .main-content > article.active { scrollbar-gutter: stable; }
+}
+
+/* dark placeholder while certificate scans decode (avoids a cream flash) */
+.honor-photo { background: #17161a; }

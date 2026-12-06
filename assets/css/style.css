@@ -3907,3 +3907,60 @@ html.xlj-bg-paused .xlj-bg-glow {
     opacity: 0.6;
   }
 }
+
+/* ============================================================
+   Wallpaper photo layer: fades in after the loading animation
+   ============================================================ */
+
+.site-bg::before {
+  z-index: 0;
+}
+
+.site-bg::after {
+  z-index: 3;
+}
+
+.xlj-bg-glow {
+  z-index: 1;
+}
+
+.xlj-bg-photo {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: scale(1.025);
+  pointer-events: none;
+  transition:
+    opacity 1.4s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 1.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.xlj-bg-photo.is-ready {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.site-bg.has-photo .xlj-bg-glow {
+  opacity: 0;
+  animation-play-state: paused;
+  transition: opacity 1.2s ease;
+}
+
+.site-bg.has-photo::before {
+  opacity: 0 !important;
+  animation-play-state: paused;
+  transition: opacity 1.2s ease !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xlj-bg-photo,
+  .site-bg.has-photo .xlj-bg-glow,
+  .site-bg.has-photo::before {
+    transition: none;
+    transform: none;
+  }
+}

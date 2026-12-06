@@ -2,7 +2,42 @@
 
 
 
-// Background is a CSS-only ambient loading shimmer (see style.css).
+// Wallpaper API: the CSS loading shimmer stays visible until this image
+// fades in; if the request fails, the loading animation simply remains.
+const siteBg = document.querySelector("[data-site-bg]");
+const bgPhoto = document.querySelector("[data-bg-photo]");
+
+if (siteBg && bgPhoto) {
+  const isMobile = window.matchMedia("(max-width: 768px)").matches;
+  const apiUrl = "https://bingw.jasonzeng.dev/?w=" + (isMobile ? 1280 : 1920) +
+    "&h=" + (isMobile ? 720 : 1080) +
+    "&qlt=" + (isMobile ? 70 : 75) +
+    "&index=random&_=" + Math.floor(Date.now() / 86400000);
+
+  const wallpaperImg = new Image();
+  wallpaperImg.fetchPriority = "high";
+
+  const apiTimer = window.setTimeout(function () {
+    wallpaperImg.onload = null;
+    wallpaperImg.onerror = null;
+    wallpaperImg.src = "";
+  }, 10000);
+
+  wallpaperImg.onload = function () {
+    window.clearTimeout(apiTimer);
+    bgPhoto.style.backgroundImage = 'url("' + apiUrl + '")';
+    bgPhoto.classList.add("is-ready");
+    siteBg.classList.add("has-photo");
+  };
+
+  wallpaperImg.onerror = function () {
+    window.clearTimeout(apiTimer);
+  };
+
+  wallpaperImg.src = apiUrl;
+}
+
+
 
 
 // element toggle function

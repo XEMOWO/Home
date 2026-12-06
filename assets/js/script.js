@@ -314,13 +314,22 @@ const showMailtoFallback = function (payload) {
   formStatus.appendChild(link);
 };
 
+const validateForm = function () {
+  const name = form.querySelector('[name="name"]');
+  const email = form.querySelector('[name="email"]');
+  const message = form.querySelector('[name="message"]');
+
+  if (!name.value.trim()) return { field: name, text: "请填写你的姓名" };
+  if (!email.value.trim()) return { field: email, text: "请填写邮箱地址" };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim())) {
+    return { field: email, text: "邮箱格式不正确，请检查一下" };
+  }
+  if (!message.value.trim()) return { field: message, text: "请填写留言内容" };
+  return null;
+};
+
 for (let i = 0; i < formInputs.length; i++) {
   formInputs[i].addEventListener("input", function () {
-    if (form.checkValidity()) {
-      formBtn.removeAttribute("disabled");
-    } else {
-      formBtn.setAttribute("disabled", "");
-    }
     if (formStatus && formStatus.classList.contains("is-error")) setFormStatus("");
   });
 }
@@ -329,8 +338,10 @@ if (form) {
   form.addEventListener("submit", function (event) {
     event.preventDefault();
 
-    if (!form.checkValidity()) {
-      form.reportValidity();
+    const invalid = validateForm();
+    if (invalid) {
+      setFormStatus(invalid.text, "error");
+      if (invalid.field) invalid.field.focus();
       return;
     }
 
@@ -350,10 +361,7 @@ if (form) {
     };
 
     const label = formBtn ? formBtn.querySelector("span") : null;
-    if (formBtn) {
-      formBtn.disabled = true;
-      formBtn.classList.add("is-sending");
-    }
+    if (formBtn) formBtn.classList.add("is-sending");
     if (label) label.textContent = "发送中…";
     setFormStatus("正在发送…");
 
@@ -387,10 +395,7 @@ if (form) {
       })
       .finally(function () {
         window.clearTimeout(sendTimer);
-        if (formBtn) {
-          formBtn.classList.remove("is-sending");
-          formBtn.disabled = !form.checkValidity();
-        }
+        if (formBtn) formBtn.classList.remove("is-sending");
       });
   });
 }

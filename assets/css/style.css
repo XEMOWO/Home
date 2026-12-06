@@ -4051,11 +4051,6 @@ html.xlj-bg-paused .xlj-bg-glow {
   letter-spacing: 0.04em;
 }
 
-.form-hint {
-  color: var(--xlj-faint);
-  font-size: 11px;
-  line-height: 1.5;
-}
 
 .form-field .form-input { width: 100%; }
 

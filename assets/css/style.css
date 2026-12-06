@@ -3620,3 +3620,176 @@ article {
     animation: none !important;
   }
 }
+
+/* ============================================================
+   XLJ glass pass — transparent wallpaper + frosted panels
+   + serif display / sans body webfonts
+   ============================================================ */
+
+@font-face {
+  font-family: 'XLJ Serif';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/xlj-serif-bold.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'XLJ Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../fonts/xlj-sans-regular.woff2') format('woff2');
+}
+
+@font-face {
+  font-family: 'XLJ Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('../fonts/xlj-sans-bold.woff2') format('woff2');
+}
+
+html { background: #070709; }
+
+body {
+  background: transparent;
+  font-family: 'Poppins', 'XLJ Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font-family: 'Poppins', 'XLJ Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+}
+
+.h2,
+.article-title,
+.service-title,
+.info-content .name,
+.member-name,
+.resume .h3,
+.recruit-hero h2,
+.recruit-section h3,
+.form-title {
+  font-family: 'XLJ Serif', 'Poppins', 'Songti SC', 'SimSun', serif;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+/* wallpaper: show it clearly, keep just enough shade for contrast */
+
+.site-bg { background: transparent; }
+
+.site-bg.bg-ready::before { opacity: 0.95; }
+
+.site-bg::after {
+  background:
+    radial-gradient(circle at 50% 18%, transparent 0%, rgba(4, 4, 7, 0.34) 100%),
+    linear-gradient(rgba(4, 4, 7, 0.08), rgba(4, 4, 7, 0.26)),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
+  background-size: auto, auto, 200px 200px;
+}
+
+/* frosted panels */
+
+.sidebar,
+article {
+  -webkit-backdrop-filter: blur(24px) saturate(1.28) !important;
+  backdrop-filter: blur(24px) saturate(1.28) !important;
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(232, 180, 90, 0.06), transparent 46%),
+    linear-gradient(165deg, rgba(18, 18, 22, 0.58) 0%, rgba(10, 10, 13, 0.68) 100%);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 0 0 1px rgba(0, 0, 0, 0.25),
+    0 30px 80px rgba(0, 0, 0, 0.45);
+}
+
+.navbar {
+  -webkit-backdrop-filter: blur(18px) saturate(1.2) !important;
+  backdrop-filter: blur(18px) saturate(1.2) !important;
+  background: rgba(12, 12, 16, 0.52) !important;
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+/* translucent glass cards so the wallpaper reads through */
+
+.service-item,
+.member-card,
+.honor-card,
+.project-item,
+.blog-post-item > .event-card-surface {
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.075),
+      rgba(255, 255, 255, 0.022) 58%,
+      rgba(255, 255, 255, 0.04)
+    );
+  border-color: rgba(255, 255, 255, 0.10);
+}
+
+.recruit-dialog {
+  background: rgba(14, 14, 18, 0.86);
+  -webkit-backdrop-filter: blur(24px) saturate(1.2);
+  backdrop-filter: blur(24px) saturate(1.2);
+}
+
+@media (max-width: 768px) {
+  /* mobile: keep the wallpaper, drop the expensive live blur */
+  .sidebar,
+  article,
+  .navbar,
+  .recruit-dialog {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .sidebar,
+  article {
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(232, 180, 90, 0.06), transparent 46%),
+      linear-gradient(165deg, rgba(16, 16, 20, 0.72) 0%, rgba(8, 8, 11, 0.82) 100%);
+  }
+
+  .navbar { background: rgba(10, 10, 14, 0.78) !important; }
+}
+
+/* glass pass: a little more density so text survives bright wallpapers */
+
+.sidebar,
+article {
+  background:
+    radial-gradient(120% 90% at 100% 0%, rgba(232, 180, 90, 0.06), transparent 46%),
+    linear-gradient(165deg, rgba(16, 16, 20, 0.66) 0%, rgba(8, 8, 11, 0.76) 100%);
+}
+
+.navbar { background: rgba(10, 10, 14, 0.60) !important; }
+
+.service-item,
+.member-card,
+.honor-card,
+.project-item,
+.blog-post-item > .event-card-surface {
+  background:
+    linear-gradient(
+      155deg,
+      rgba(24, 24, 30, 0.58),
+      rgba(12, 12, 16, 0.66) 58%,
+      rgba(20, 20, 26, 0.60)
+    );
+}
+
+@media (max-width: 768px) {
+  .sidebar,
+  article {
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(232, 180, 90, 0.06), transparent 46%),
+      linear-gradient(165deg, rgba(16, 16, 20, 0.72) 0%, rgba(8, 8, 11, 0.82) 100%);
+  }
+
+  .navbar { background: rgba(10, 10, 14, 0.78) !important; }
+}

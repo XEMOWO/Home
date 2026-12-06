@@ -322,6 +322,12 @@
         tagReveals(article);
       }
     );
+
+    // Show the initial page's content immediately, the same way a tab switch
+    // does. Otherwise the reveal-on-scroll animation leaves the About page
+    // blank until the visitor scrolls.
+    if (initialArticle) revealAll(initialArticle);
+
     initRevealObserver();
     initCountObserver();
     initLenis();

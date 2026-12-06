@@ -2,53 +2,7 @@
 
 
 
-// Bing wallpaper API as the main source, with a same-origin local
-// wallpaper shown instantly while the API image is still loading.
-const siteBg = document.querySelector("[data-site-bg]");
-
-if (siteBg) {
-  const isMobile = window.matchMedia("(max-width: 768px)").matches;
-  const localIndex = 1 + Math.floor(Math.random() * 4);
-  const localUrl = new URL(
-    "./assets/images/wallpapers/wallpaper-" + localIndex + (isMobile ? "-mobile" : "") + ".webp",
-    document.baseURI
-  ).href;
-
-  // Instant backdrop: local WebP, no network wait.
-  siteBg.style.backgroundImage = 'url("' + localUrl + '")';
-  siteBg.style.backgroundSize = "cover";
-  siteBg.style.backgroundPosition = "center";
-
-  if (!(navigator.connection && navigator.connection.saveData)) {
-    // Daily cache-buster keeps repeat visits fast; the image crosses over
-    // the local backdrop when it arrives.
-    const apiUrl = "https://bingw.jasonzeng.dev/?w=" + (isMobile ? 1280 : 1600) +
-      "&h=" + (isMobile ? 720 : 900) +
-      "&qlt=65&index=random&_=" + Math.floor(Date.now() / 86400000);
-
-    const wallpaperImg = new Image();
-    wallpaperImg.fetchPriority = "high";
-
-    const apiTimer = window.setTimeout(function () {
-      wallpaperImg.onload = null;
-      wallpaperImg.onerror = null;
-      wallpaperImg.src = "";
-    }, 6000);
-
-    wallpaperImg.onload = function () {
-      window.clearTimeout(apiTimer);
-      siteBg.style.setProperty("--wallpaper", 'url("' + apiUrl + '")');
-      siteBg.classList.add("bg-ready");
-    };
-
-    wallpaperImg.onerror = function () {
-      window.clearTimeout(apiTimer);
-    };
-
-    wallpaperImg.src = apiUrl;
-  }
-}
-
+// Background is a CSS-only ambient loading shimmer (see style.css).
 
 
 // element toggle function

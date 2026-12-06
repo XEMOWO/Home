@@ -3964,3 +3964,48 @@ html.xlj-bg-paused .xlj-bg-glow {
     transform: none;
   }
 }
+
+/* ============================================================
+   Message board form
+   ============================================================ */
+
+.contact-form .form { position: relative; }
+
+.form-lead {
+  max-width: 62ch;
+  margin: -2px 0 22px;
+  color: var(--xlj-muted);
+  font-size: 14px;
+  line-height: 1.8;
+}
+
+.form-honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.form-status {
+  margin: 0 0 12px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--xlj-cool);
+}
+
+.form-status:empty { display: none; }
+
+.form-status.is-error { color: #ff9d8f; }
+
+.form-status a {
+  color: var(--xlj-warm);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.form-btn.is-sending {
+  opacity: 0.55;
+  pointer-events: none;
+}

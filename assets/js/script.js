@@ -2,27 +2,40 @@
 
 
 
-// local wallpapers: same-origin, pre-compressed WebP, no external API wait
+// Bing wallpaper API as the main source, with a same-origin local
+// wallpaper shown instantly while the API image is still loading.
 const siteBg = document.querySelector("[data-site-bg]");
 
 if (siteBg) {
   const isMobile = window.matchMedia("(max-width: 768px)").matches;
-  const total = 4;
-  const index = 1 + Math.floor(Math.random() * total);
-  const wallpaperUrl = new URL(
-    "./assets/images/wallpapers/wallpaper-" + index + (isMobile ? "-mobile" : "") + ".webp",
+  const localIndex = 1 + Math.floor(Math.random() * 4);
+  const localUrl = new URL(
+    "./assets/images/wallpapers/wallpaper-" + localIndex + (isMobile ? "-mobile" : "") + ".webp",
     document.baseURI
   ).href;
 
-  const wallpaperImg = new Image();
-  wallpaperImg.fetchPriority = "high";
+  // Instant backdrop: local WebP, no network wait.
+  siteBg.style.backgroundImage = 'url("' + localUrl + '")';
+  siteBg.style.backgroundSize = "cover";
+  siteBg.style.backgroundPosition = "center";
 
-  wallpaperImg.onload = function () {
-    siteBg.style.setProperty("--wallpaper", 'url("' + wallpaperUrl + '")');
-    siteBg.classList.add("bg-ready");
-  };
+  if (!(navigator.connection && navigator.connection.saveData)) {
+    // Daily cache-buster keeps repeat visits fast; the image crosses over
+    // the local backdrop when it arrives.
+    const apiUrl = "https://bingw.jasonzeng.dev/?w=" + (isMobile ? 1280 : 1600) +
+      "&h=" + (isMobile ? 720 : 900) +
+      "&qlt=65&index=random&_=" + Math.floor(Date.now() / 86400000);
 
-  wallpaperImg.src = wallpaperUrl;
+    const wallpaperImg = new Image();
+    wallpaperImg.fetchPriority = "high";
+
+    wallpaperImg.onload = function () {
+      siteBg.style.setProperty("--wallpaper", 'url("' + apiUrl + '")');
+      siteBg.classList.add("bg-ready");
+    };
+
+    wallpaperImg.src = apiUrl;
+  }
 }
 
 

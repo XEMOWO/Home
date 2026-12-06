@@ -320,10 +320,6 @@
         else lenis.start();
       }).observe(document.body, { attributes: true, attributeFilter: ['class'] });
     }
-
-    document.addEventListener('visibilitychange', function () {
-      document.documentElement.classList.toggle('xlj-bg-paused', document.hidden);
-    });
   }
 
   if (document.readyState === 'loading') {

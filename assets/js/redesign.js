@@ -326,6 +326,10 @@
     initCountObserver();
     initLenis();
 
+    document.addEventListener('visibilitychange', function () {
+      document.documentElement.classList.toggle('xlj-bg-paused', document.hidden);
+    });
+
     var articles = document.querySelectorAll('.main-content > article');
     if (articles.length && 'MutationObserver' in window) {
       var mutationObserver = new MutationObserver(function () {

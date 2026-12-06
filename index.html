@@ -15,7 +15,7 @@
   <!--
     - custom css link
   -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=11">
+  <link rel="stylesheet" href="./assets/css/style.css?v=12">
   <link rel="preload" href="./assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/xlj-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/xlj-serif-bold.woff2" as="font" type="font/woff2" crossorigin>
@@ -101,8 +101,8 @@
             <div class="contact-info">
               <p class="contact-title">邮箱</p>
 
-              <a href="mailto:jlflow@qq.com" class="contact-link">jlflow@qq.com</a>
-              <a href="mailto:xemowo@qq.com" class="contact-link">xemowo@qq.com</a>
+              <a href="mailto:jlflow@qq.com" class="contact-link" data-copy-email="jlflow@qq.com">jlflow@qq.com</a>
+              <a href="mailto:xemowo@qq.com" class="contact-link" data-copy-email="xemowo@qq.com">xemowo@qq.com</a>
             </div>
 
           </li>
@@ -1415,6 +1415,12 @@
 
           <p class="form-lead">有项目合作、技术交流，或者想加入 XLJ，欢迎留言。留言会直接发送到我们的邮箱，不会在页面公开展示。</p>
 
+          <p class="form-contact-line">
+            也可以直接发邮件：
+            <a href="mailto:xemowo@qq.com" class="form-email-copy" data-copy-email="xemowo@qq.com" title="点击复制邮箱">xemowo@qq.com</a>
+            <span class="form-copy-hint">点击复制</span>
+          </p>
+
           <h3 class="h3 form-title">给我们留言</h3>
 
           <form action="https://formsubmit.co/xemowo@qq.com" method="POST" class="form" data-form>
@@ -1425,12 +1431,22 @@
             <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true">
 
             <div class="input-wrapper">
-              <input type="text" name="name" class="form-input" placeholder="你的姓名" required data-form-input>
+              <div class="form-field">
+                <label class="form-label" for="mb-name">你的姓名</label>
+                <input id="mb-name" type="text" name="name" class="form-input" placeholder="怎么称呼你" required data-form-input>
+              </div>
 
-              <input type="email" name="email" class="form-input" placeholder="邮箱地址" required data-form-input>
+              <div class="form-field">
+                <label class="form-label" for="mb-email">邮箱地址</label>
+                <input id="mb-email" type="email" name="email" class="form-input" placeholder="用于回复你" required data-form-input>
+                <span class="form-hint">不会公开，仅用于回复</span>
+              </div>
             </div>
 
-            <textarea name="message" class="form-input" placeholder="想说的话" required data-form-input></textarea>
+            <div class="form-field form-field--message">
+              <label class="form-label" for="mb-message">想说的话</label>
+              <textarea id="mb-message" name="message" class="form-input" placeholder="项目合作、技术交流，或者想加入我们…" required data-form-input></textarea>
+            </div>
 
             <p class="form-status" data-form-status role="status" aria-live="polite"></p>
 
@@ -1536,7 +1552,7 @@
                 <span class="recruit-step-icon"><ion-icon src="./assets/icons/mail-outline.svg"></ion-icon></span>
                 <div>
                   <h4>02 发送邮件</h4>
-                  <p class="xlj-recruit-emails">邮箱：<a href="mailto:jlflow@qq.com">jlflow@qq.com</a><a href="mailto:xemowo@qq.com">xemowo@qq.com</a></p>
+                  <p class="xlj-recruit-emails">邮箱：<a href="mailto:jlflow@qq.com" data-copy-email="jlflow@qq.com">jlflow@qq.com</a><a href="mailto:xemowo@qq.com" data-copy-email="xemowo@qq.com">xemowo@qq.com</a></p>
                   <p class="recruit-subject">邮件标题<span>【姓名＋班级＋XLJ团队申请加入】</span></p>
                 </div>
               </div>
@@ -1567,7 +1583,8 @@
       </div>
     </div>
   </div>
-  <script src="./assets/js/script.js?v=9"></script>
+  <div class="xlj-toast" data-toast role="status" aria-live="polite"></div>
+  <script src="./assets/js/script.js?v=10"></script>
 
   <!--
     - ionicon link

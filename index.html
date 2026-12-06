@@ -15,7 +15,7 @@
   <!--
     - custom css link
   -->
-  <link rel="stylesheet" href="./assets/css/style.css?v=2">
+  <link rel="stylesheet" href="./assets/css/style.css?v=3">
   <link rel="preload" href="./assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 
   <!--
@@ -54,7 +54,7 @@
       <div class="sidebar-info">
 
         <figure class="avatar-box">
-          <img src="./assets/images/team-logo.png" alt="XLJ工作室" width="80">
+          <img src="./assets/images/team-logo-dark.png" alt="XLJ工作室" width="80">
         </figure>
 
         <div class="info-content">
@@ -238,7 +238,57 @@
 
       <article class="about  active" data-page="about">
 
+        <section class="xlj-hero" data-hero aria-labelledby="xlj-hero-title">
+          <canvas class="xlj-hero-canvas" data-hero-canvas aria-hidden="true"></canvas>
+
+          <div class="xlj-hero-inner">
+            <p class="xlj-hero-eyebrow" data-hero-reveal style="--i:0">EMBEDDED SYSTEMS · IOT · SMART HARDWARE</p>
+
+            <h2 class="xlj-hero-title" id="xlj-hero-title" data-hero-reveal style="--i:1">
+              <span class="xlj-hero-mark">XLJ</span>
+              <span class="xlj-hero-word">STUDIO</span>
+            </h2>
+
+            <p class="xlj-hero-tagline" data-hero-reveal style="--i:2">把想法，做成能跑起来的硬件。</p>
+
+            <p class="xlj-hero-sub" data-hero-reveal style="--i:3">
+              从 PCB 设计、固件开发到云端联动，XLJ 工作室提供完整的产品级方案。
+            </p>
+
+            <div class="xlj-hero-actions" data-hero-reveal style="--i:4">
+              <button class="xlj-btn xlj-btn-primary" type="button" data-hero-go="portfolio">
+                查看开源项目<span aria-hidden="true">↗</span>
+              </button>
+              <button class="xlj-btn xlj-btn-ghost" type="button" data-recruit-open aria-haspopup="dialog">
+                加入我们<span aria-hidden="true">→</span>
+              </button>
+            </div>
+
+            <dl class="xlj-hero-stats" data-hero-reveal style="--i:5">
+              <div class="xlj-hero-stat">
+                <dt>知识产权</dt>
+                <dd data-count="4" data-suffix=" 项">4 项</dd>
+              </div>
+              <div class="xlj-hero-stat">
+                <dt>竞赛获奖</dt>
+                <dd data-count="20" data-suffix="+ 项">20+ 项</dd>
+              </div>
+              <div class="xlj-hero-stat">
+                <dt>内容影响力</dt>
+                <dd data-count="110" data-suffix="W+">110W+</dd>
+              </div>
+              <div class="xlj-hero-stat">
+                <dt>行业活动</dt>
+                <dd data-count="6" data-suffix=" 次">6 次</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="xlj-hero-scroll" aria-hidden="true"><span>SCROLL</span><i></i></div>
+        </section>
+
         <header>
+          <p class="xlj-section-index">01 / ABOUT</p>
           <h2 class="h2 article-title">关于我们</h2>
         </header>
 
@@ -479,6 +529,7 @@
       <article class="members" data-page="members">
 
         <header>
+          <p class="xlj-section-index">02 / MEMBERS</p>
           <h2 class="h2 article-title">成员简历</h2>
         </header>
 
@@ -533,6 +584,7 @@
             <span>返回成员简历</span>
           </button>
 
+          <p class="xlj-section-index">CV / 01</p>
           <h2 class="h2 article-title">孙嘉俊</h2>
 
           <p class="resume-role">创始人 · 研发工程师</p>
@@ -763,6 +815,7 @@
             <span>返回成员简历</span>
           </button>
 
+          <p class="xlj-section-index">CV / 02</p>
           <h2 class="h2 article-title">曾家乐</h2>
 
           <p class="resume-role">团队负责人</p>
@@ -1012,6 +1065,7 @@
       <article class="honors" data-page="honors">
 
         <header>
+          <p class="xlj-section-index">03 / HONORS</p>
           <h2 class="h2 article-title">荣誉展示（部分）</h2>
         </header>
 
@@ -1196,6 +1250,7 @@
       <article class="portfolio" data-page="portfolio">
 
         <header>
+          <p class="xlj-section-index">04 / PROJECTS</p>
           <h2 class="h2 article-title">开源项目</h2>
         </header>
 
@@ -1220,6 +1275,7 @@
       <article class="blog" data-page="events">
 
         <header>
+          <p class="xlj-section-index">05 / EVENTS</p>
           <h2 class="h2 article-title">对外活动</h2>
         </header>
 
@@ -1406,6 +1462,7 @@
       <article class="contact" data-page="contact">
 
         <header>
+          <p class="xlj-section-index">06 / CONTACT</p>
           <h2 class="h2 article-title">联系我们</h2>
         </header>
 
@@ -1458,7 +1515,7 @@
     <div class="recruit-dialog" role="dialog" aria-modal="true" aria-labelledby="recruit-title">
       <button class="recruit-close" type="button" data-recruit-close aria-label="关闭">×</button>
 
-      <div class="recruit-scroll">
+      <div class="recruit-scroll" data-lenis-prevent>
         <header class="recruit-hero">
           <div class="recruit-hero-grid">
             <div class="recruit-hero-copy">
@@ -1571,6 +1628,8 @@
 
   <script src="./assets/js/project-details.js?v=2" defer></script>
 <script src="./assets/js/xlj-image-loader.js?v=2" defer></script>
+  <script src="./assets/js/vendor/lenis.min.js?v=1"></script>
+  <script src="./assets/js/redesign.js?v=1"></script>
 </body>
 
 </html>

@@ -236,10 +236,32 @@ window.XW_PROJECTS = {
 loadProjects();
 
 
-// contact form variables
+// message board form
 const form = document.querySelector("[data-form]");
 const formInputs = document.querySelectorAll("[data-form-input]");
 const formBtn = document.querySelector("[data-form-btn]");
+const formStatus = document.querySelector("[data-form-status]");
+const formEndpoint = "https://formsubmit.co/ajax/xemowo@qq.com";
+
+const setFormStatus = function (text, kind) {
+  if (!formStatus) return;
+  formStatus.textContent = text || "";
+  formStatus.className = "form-status" + (kind ? " is-" + kind : "");
+};
+
+const showMailtoFallback = function (payload) {
+  if (!formStatus) return;
+  formStatus.textContent = "发送失败，可以直接发邮件给我们：";
+  formStatus.className = "form-status is-error";
+  const link = document.createElement("a");
+  link.href = "mailto:xemowo@qq.com?subject=" +
+    encodeURIComponent("XLJ 工作室留言") +
+    "&body=" + encodeURIComponent(
+      payload.message + "\n\n—— " + payload.name + "（" + payload.email + "）"
+    );
+  link.textContent = "打开邮件客户端";
+  formStatus.appendChild(link);
+};
 
 for (let i = 0; i < formInputs.length; i++) {
   formInputs[i].addEventListener("input", function () {
@@ -248,6 +270,77 @@ for (let i = 0; i < formInputs.length; i++) {
     } else {
       formBtn.setAttribute("disabled", "");
     }
+    if (formStatus && formStatus.classList.contains("is-error")) setFormStatus("");
+  });
+}
+
+if (form) {
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    // honeypot: bots fill this hidden field
+    const honey = form.querySelector('[name="_honey"]');
+    if (honey && honey.value) return;
+
+    const data = new FormData(form);
+    const payload = {
+      name: String(data.get("name") || "").trim(),
+      email: String(data.get("email") || "").trim(),
+      message: String(data.get("message") || "").trim(),
+      _subject: "XLJ 工作室留言板新留言",
+      _template: "table",
+      _captcha: "false",
+      _replyto: String(data.get("email") || "").trim()
+    };
+
+    const label = formBtn ? formBtn.querySelector("span") : null;
+    if (formBtn) {
+      formBtn.disabled = true;
+      formBtn.classList.add("is-sending");
+    }
+    if (label) label.textContent = "发送中…";
+    setFormStatus("正在发送…");
+
+    const controller = new AbortController();
+    const sendTimer = window.setTimeout(function () { controller.abort(); }, 12000);
+
+    fetch(formEndpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json"
+      },
+      body: JSON.stringify(payload),
+      signal: controller.signal
+    })
+      .then(function (response) {
+        if (!response.ok) throw new Error("HTTP " + response.status);
+        return response.json().catch(function () { return {}; });
+      })
+      .then(function () {
+        form.reset();
+        setFormStatus("留言已发送，谢谢！我们会尽快回复。", "success");
+        if (label) label.textContent = "已发送";
+        window.setTimeout(function () {
+          if (label) label.textContent = "发送留言";
+        }, 3000);
+      })
+      .catch(function () {
+        showMailtoFallback(payload);
+        if (label) label.textContent = "发送留言";
+      })
+      .finally(function () {
+        window.clearTimeout(sendTimer);
+        if (formBtn) {
+          formBtn.classList.remove("is-sending");
+          formBtn.disabled = !form.checkValidity();
+        }
+      });
   });
 }
 

@@ -3677,8 +3677,8 @@ select {
 
 .site-bg::after {
   background:
-    radial-gradient(circle at 50% 18%, transparent 0%, rgba(4, 4, 7, 0.34) 100%),
-    linear-gradient(rgba(4, 4, 7, 0.08), rgba(4, 4, 7, 0.26)),
+    radial-gradient(circle at 50% 18%, transparent 0%, rgba(4, 4, 7, 0.26) 100%),
+    linear-gradient(rgba(4, 4, 7, 0.05), rgba(4, 4, 7, 0.16)),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.22'/%3E%3C/svg%3E");
   background-size: auto, auto, 200px 200px;
 }
@@ -3811,5 +3811,99 @@ article {
   .site-bg::before {
     transition: none;
     transform: none;
+  }
+}
+
+/* ============================================================
+   Ambient background: loading-shimmer sweep, no image requests
+   ============================================================ */
+
+.site-bg {
+  background:
+    radial-gradient(60% 55% at 12% 8%, rgba(232, 180, 90, 0.12), transparent 62%),
+    radial-gradient(55% 55% at 92% 18%, rgba(111, 211, 199, 0.09), transparent 62%),
+    linear-gradient(160deg, #131316 0%, #08080b 55%, #0c0f13 100%) !important;
+}
+
+.site-bg::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -60%;
+  width: 220%;
+  opacity: 1 !important;
+  transform: none;
+  transition: none !important;
+  background:
+    linear-gradient(
+      105deg,
+      transparent 16%,
+      rgba(232, 180, 90, 0.22) 27%,
+      rgba(255, 246, 224, 0.35) 32%,
+      rgba(111, 211, 199, 0.19) 37%,
+      transparent 48%
+    ),
+    linear-gradient(
+      105deg,
+      transparent 52%,
+      rgba(111, 211, 199, 0.16) 63%,
+      rgba(255, 246, 224, 0.26) 68%,
+      rgba(232, 180, 90, 0.18) 73%,
+      transparent 84%
+    );
+  animation: xljBgSweep 8s linear infinite;
+  will-change: transform;
+}
+
+.site-bg.bg-ready::before {
+  opacity: 1 !important;
+  transform: none;
+}
+
+@keyframes xljBgSweep {
+  from { transform: translate3d(-45%, 0, 0); }
+  to { transform: translate3d(45%, 0, 0); }
+}
+
+html.xlj-bg-paused .site-bg::before {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-bg::before {
+    animation: none;
+    transform: none;
+    opacity: 0.55 !important;
+  }
+}
+
+/* breathing glow above the shade, behind the glass panels */
+.xlj-bg-glow {
+  position: absolute;
+  inset: -25%;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 42% at 28% 34%, rgba(232, 180, 90, 0.22), transparent 66%),
+    radial-gradient(40% 40% at 74% 62%, rgba(111, 211, 199, 0.18), transparent 66%);
+  filter: blur(64px);
+  animation: xljBgBreath 15s ease-in-out infinite alternate;
+}
+
+@keyframes xljBgBreath {
+  from { transform: translate3d(-4%, -2%, 0) scale(0.9); opacity: 0.55; }
+  to { transform: translate3d(4%, 3%, 0) scale(1.12); opacity: 1; }
+}
+
+html.xlj-bg-paused .xlj-bg-glow {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xlj-bg-glow {
+    animation: none;
+    transform: none;
+    opacity: 0.6;
   }
 }

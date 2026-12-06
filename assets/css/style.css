@@ -3793,3 +3793,23 @@ article {
 
 /* dark placeholder while certificate scans decode (avoids a cream flash) */
 .honor-photo { background: #17161a; }
+
+/* crossfade from the instant local backdrop to the API wallpaper */
+.site-bg::before {
+  transform: scale(1.035);
+  transition:
+    opacity 1.15s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 1.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.site-bg.bg-ready::before {
+  opacity: 0.95;
+  transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-bg::before {
+    transition: none;
+    transform: none;
+  }
+}

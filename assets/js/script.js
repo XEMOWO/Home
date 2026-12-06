@@ -29,9 +29,20 @@ if (siteBg) {
     const wallpaperImg = new Image();
     wallpaperImg.fetchPriority = "high";
 
+    const apiTimer = window.setTimeout(function () {
+      wallpaperImg.onload = null;
+      wallpaperImg.onerror = null;
+      wallpaperImg.src = "";
+    }, 6000);
+
     wallpaperImg.onload = function () {
+      window.clearTimeout(apiTimer);
       siteBg.style.setProperty("--wallpaper", 'url("' + apiUrl + '")');
       siteBg.classList.add("bg-ready");
+    };
+
+    wallpaperImg.onerror = function () {
+      window.clearTimeout(apiTimer);
     };
 
     wallpaperImg.src = apiUrl;

@@ -154,23 +154,8 @@
     var node = el.__xljTextNode;
     if (!node) return;
 
-    if (isReduced()) {
-      node.nodeValue = target + suffix;
-      return;
-    }
-
-    var duration = 1300;
-    var start = performance.now();
-
-    function frame(now) {
-      var progress = Math.min(1, (now - start) / duration);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      node.nodeValue = Math.round(target * eased) + suffix;
-      if (progress < 1) requestAnimationFrame(frame);
-      else node.nodeValue = target + suffix;
-    }
-
-    requestAnimationFrame(frame);
+    // Numbers are already present in the markup; just show them as-is.
+    node.nodeValue = target + suffix;
   }
 
   var countObserver = null;
